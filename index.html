@@ -1137,6 +1137,197 @@
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: none; }
   }
+
+  /* Exercise Motion Graphic Thumbnail & Modal */
+  .ej-anim-thumb {
+    width: 72px;
+    height: 54px;
+    min-width: 72px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ej-anim-thumb:hover {
+    border-color: var(--purple);
+    box-shadow: 0 4px 12px rgba(109, 90, 230, 0.14);
+  }
+  .ej-anim-thumb:active {
+    transform: scale(0.96);
+  }
+  .ej-anim-thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ej-anim-zoom {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: rgba(23, 27, 23, 0.78);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .ej-anim-zoom svg {
+    width: 10px;
+    height: 10px;
+  }
+  .ej-anim-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease;
+  }
+  .ej-anim-btn:hover {
+    background: #E0DAFC;
+  }
+  .ej-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 27, 23, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 999;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    animation: fadeUp 0.16s ease;
+  }
+  .ej-modal-backdrop[hidden] {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .ej-modal-backdrop {
+      align-items: center;
+    }
+  }
+  .ej-modal-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(15, 20, 15, 0.28);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .ej-modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .ej-modal-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .ej-modal-close {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .ej-modal-stage {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .ej-modal-stage svg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: block;
+  }
+  .ej-modal-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .ej-modal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--lime-dark);
+  }
+  .ej-modal-desc {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .ej-modal-tips {
+    background: var(--bg-soft);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ej-modal-tips li {
+    font-size: 13px;
+    color: var(--ink);
+    padding-left: 16px;
+    position: relative;
+  }
+  .ej-modal-tips li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--purple);
+  }
 </style>
 </head>
 <body>
@@ -1512,6 +1703,26 @@
       <input type="file" id="inputImportFile" accept=".json,application/json" style="display:none">
     </div>
   </section>
+</div>
+
+<!-- Exercise Motion Graphic Modal -->
+<div id="ejAnimModal" class="ej-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ejModalTitle" hidden>
+  <div class="ej-modal-sheet">
+    <div class="ej-modal-top">
+      <div class="ej-modal-title" id="ejModalTitle">Ejercicio</div>
+      <button type="button" class="ej-modal-close" id="ejModalClose" aria-label="Cerrar animación">&times;</button>
+    </div>
+    <div class="ej-modal-stage" id="ejModalStage"></div>
+    <div class="ej-modal-meta">
+      <span class="ej-modal-badge" id="ejModalMusculo">Músculo</span>
+      <div class="ab-switch" id="ejModalAB">
+        <button type="button" class="ab-btn" data-v="0">Opción A</button>
+        <button type="button" class="ab-btn" data-v="1">Opción B</button>
+      </div>
+    </div>
+    <div class="ej-modal-desc" id="ejModalDesc"></div>
+    <ul class="ej-modal-tips" id="ejModalTips"></ul>
+  </div>
 </div>
 
 <!-- Floating Pill Bottom Dock (Inspired by Screenshot) -->
@@ -2480,6 +2691,10 @@ function pintarEjercicios() {
         '<div class="ej-check" role="checkbox" aria-checked="' + est.done + '" tabindex="0">' +
           '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
         '</div>' +
+        '<button type="button" class="ej-anim-thumb" aria-label="Ver animación de ' + optActiva.n.replace(/"/g, '&quot;') + '" title="Toca para ver cómo se hace">' +
+          obtenerSvgEjercicio(ej.id, varIdx) +
+          '<span class="ej-anim-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>' +
+        '</button>' +
         '<div class="ej-body">' +
           '<div class="ej-head-line">' +
             '<div class="ej-title">' + optActiva.n + '</div>' +
@@ -2493,6 +2708,14 @@ function pintarEjercicios() {
           footerHtml +
         '</div>' +
       '</div>';
+
+    const animThumb = item.querySelector(".ej-anim-thumb");
+    if (animThumb) {
+      animThumb.onclick = (e) => {
+        e.stopPropagation();
+        abrirModalEjercicio(ej.id, varIdx);
+      };
+    }
 
     // Switch option A / B handler
     item.querySelectorAll(".ab-btn").forEach(btn => {
@@ -3194,6 +3417,595 @@ document.getElementById("btnTimerStop").onclick = () => {
   timerDisplay.classList.add("idle");
   timerDisplay.textContent = "Cronómetro listo";
 };
+
+/* ================= EXERCISE MOTION GRAPHICS ENGINE ================= */
+function svgStage(inner) {
+  return '<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<line x1="14" y1="104" x2="146" y2="104" stroke="#D5DBD2" stroke-width="2" stroke-linecap="round"/>' +
+    inner +
+  '</svg>';
+}
+
+const ANIM_SVGS = {
+  squat: svgStage(
+    '<rect x="44" y="64" width="16" height="40" rx="3" fill="#E4E8E1"/>' +
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0; 0 22; 0 0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="80" cy="24" r="7" fill="#171B17"/>' +
+      '<path d="M80 32 L78 60" stroke="#171B17" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M79 38 L88 54" stroke="#171B17" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="83" y="52" width="11" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>' +
+    '<path d="M78 60 L92 78 L80 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M78 60 L82 81 L80 102; M74 82 L97 82 L80 102; M78 60 L82 81 L80 102" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<path d="M116 40 L116 74 M111 68 L116 75 L121 68" fill="none" stroke="#6D5AE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>'
+  ),
+
+  sumo_squat: svgStage(
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0; 0 20; 0 0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="80" cy="22" r="7" fill="#171B17"/>' +
+      '<path d="M80 30 L80 58" stroke="#171B17" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M70 36 L76 58 M90 36 L84 58" stroke="#171B17" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<rect x="72" y="57" width="16" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>' +
+    '<path d="M76 58 L60 80 L52 102 M84 58 L100 80 L108 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M76 58 L64 80 L54 102 M84 58 L96 80 L106 102; M76 78 L52 80 L54 102 M84 78 L108 80 L106 102; M76 58 L64 80 L54 102 M84 58 L96 80 L106 102" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<path d="M124 44 L124 74 M119 68 L124 75 L129 68" fill="none" stroke="#6D5AE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>'
+  ),
+
+  bulgarian: svgStage(
+    '<rect x="26" y="68" width="28" height="36" rx="4" fill="#D5DBD2"/>' +
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0; 0 18; 0 0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="88" cy="24" r="7" fill="#171B17"/>' +
+      '<path d="M88 32 L84 60" stroke="#171B17" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M86 38 L86 58" stroke="#171B17" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<rect x="80" y="56" width="12" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>' +
+    '<path d="M84 60 L64 78 L46 68 M84 60 L102 80 L100 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M84 60 L64 76 L46 68 M84 60 L98 81 L100 102; M84 78 L64 92 L46 68 M84 78 L108 82 L100 102; M84 60 L64 76 L46 68 M84 60 L98 81 L100 102" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  lunge: svgStage(
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0; 0 19; 0 0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="82" cy="24" r="7" fill="#171B17"/>' +
+      '<path d="M82 32 L82 60" stroke="#171B17" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M82 38 L82 58" stroke="#171B17" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<rect x="76" y="56" width="12" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>' +
+    '<path d="M82 60 L62 82 L46 102 M82 60 L102 80 L104 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M82 60 L66 81 L50 102 M82 60 L98 81 L104 102; M82 79 L62 96 L46 102 M82 79 L106 81 L104 102; M82 60 L66 81 L50 102 M82 60 L98 81 L104 102" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  step_up: svgStage(
+    '<rect x="82" y="76" width="38" height="28" rx="4" fill="#D5DBD2"/>' +
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0; 24 -24; 0 0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="64" cy="26" r="7" fill="#171B17"/>' +
+      '<path d="M64 34 L64 62" stroke="#171B17" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M64 40 L64 58" stroke="#171B17" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="58" y="56" width="12" height="5.5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>' +
+    '<path d="M64 62 L62 82 L58 102 M64 62 L84 68 L96 76" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M64 62 L60 82 L58 102 M64 62 L84 68 L96 76; M88 38 L92 58 L96 76 M88 38 L78 58 L76 74; M64 62 L60 82 L58 102 M64 62 L84 68 L96 76" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  hip_thrust: svgStage(
+    '<rect x="22" y="64" width="30" height="40" rx="5" fill="#D5DBD2"/>' +
+    '<path d="M46 66 L76 86 L104 72 L114 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M46 66 L76 92 L104 74 L114 102; M46 64 L78 64 L106 66 L114 102; M46 66 L76 92 L104 74 L114 102" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<circle cx="40" cy="56" r="7" fill="#171B17"/>' +
+    '<rect x="70" y="80" width="12" height="7" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5">' +
+      '<animate attributeName="y" values="82;54;82" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</rect>' +
+    '<path d="M78 44 L78 30 M73 35 L78 29 L83 35" fill="none" stroke="#6D5AE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+  ),
+
+  glute_bridge_1leg: svgStage(
+    '<circle cx="34" cy="94" r="6.5" fill="#171B17"/>' +
+    '<path d="M42 96 L74 96 L98 78 L108 102 M74 96 L96 58" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M42 96 L74 96 L98 78 L108 102 M74 96 L96 60; M42 96 L76 74 L100 72 L108 102 M76 74 L98 38; M42 96 L74 96 L98 78 L108 102 M74 96 L96 60" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<circle cx="75" cy="84" r="4" fill="#B7F046" opacity="0.9"><animate attributeName="cy" values="94;72;94" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite"/></circle>'
+  ),
+
+  calf_raise: svgStage(
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" keyTimes="0;0.5;1" dur="1.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="80" cy="22" r="7" fill="#171B17"/>' +
+      '<path d="M80 30 L80 62 L78 96" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<path d="M80 36 L80 58" stroke="#171B17" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="74" y="56" width="12" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>' +
+    '<path d="M74 102 L86 102" stroke="#171B17" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<path d="M112 72 L112 48 M107 54 L112 47 L117 54" fill="none" stroke="#6D5AE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+  ),
+
+  bird_dog: svgStage(
+    '<circle cx="52" cy="60" r="6.5" fill="#171B17"/>' +
+    '<path d="M58 66 L94 68 M62 66 L60 102 M92 68 L94 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M58 66 L52 88 M94 68 L100 90" fill="none" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M58 66 L54 102 M94 68 L98 102; M58 66 L26 62 M94 68 L128 64; M58 66 L54 102 M94 68 L98 102" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  dead_bug: svgStage(
+    '<circle cx="44" cy="94" r="6.5" fill="#171B17"/>' +
+    '<path d="M52 96 L94 96" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<path d="M58 96 L58 64 M94 96 L94 74 L112 74" fill="none" stroke="#171B17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M58 96 L58 64 M94 96 L94 74 L112 74" fill="none" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M58 96 L58 64 M94 96 L94 74 L112 74; M58 96 L28 90 M94 96 L128 92 L128 92; M58 96 L58 64 M94 96 L94 74 L112 74" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  plank: svgStage(
+    '<circle cx="42" cy="70" r="6.5" fill="#171B17"/>' +
+    '<path d="M48 74 L116 94 L120 102 M52 75 L46 98 L58 100" fill="none" stroke="#171B17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<ellipse cx="82" cy="84" rx="14" ry="5" fill="#B7F046" opacity="0.65">' +
+      '<animate attributeName="opacity" values="0.35;0.9;0.35" dur="1.6s" repeatCount="indefinite"/>' +
+    '</ellipse>'
+  ),
+
+  side_plank: svgStage(
+    '<circle cx="44" cy="60" r="6.5" fill="#171B17"/>' +
+    '<path d="M50 66 L120 98 M52 68 L48 98 L60 100" fill="none" stroke="#171B17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M54 67 L54 44" stroke="#B7F046" stroke-width="4" stroke-linecap="round">' +
+      '<animate attributeName="y2" values="44;40;44" dur="1.8s" repeatCount="indefinite"/>' +
+    '</path>'
+  ),
+
+  leg_ext: svgStage(
+    '<path d="M44 46 L48 78 L80 78" fill="none" stroke="#D5DBD2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="52" cy="36" r="6.5" fill="#171B17"/>' +
+    '<path d="M52 44 L54 74 L82 74" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M82 74 L84 100" fill="none" stroke="#6D5AE6" stroke-width="5.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M82 74 L84 100; M82 74 L116 74; M82 74 L84 100" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  glute_kickback: svgStage(
+    '<path d="M32 18 L32 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="68" cy="30" r="6.5" fill="#171B17"/>' +
+    '<path d="M66 38 L62 66 L62 102 M64 42 L44 54 L34 54" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M62 66 L76 100" fill="none" stroke="#6D5AE6" stroke-width="5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M62 66 L68 100; M62 66 L108 82; M62 66 L68 100" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<line x1="34" y1="98" x2="68" y2="98" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2">' +
+      '<animate attributeName="x2" values="68;108;68" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+      '<animate attributeName="y2" values="98;82;98" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</line>'
+  ),
+
+  hip_abduction: svgStage(
+    '<path d="M34 18 L34 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="76" cy="26" r="6.5" fill="#171B17"/>' +
+    '<path d="M76 34 L76 64 L72 102 M72 40 L48 50 L36 50" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M78 64 L84 100" fill="none" stroke="#6D5AE6" stroke-width="5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M78 64 L82 100; M78 64 L118 82; M78 64 L82 100" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<line x1="36" y1="98" x2="82" y2="98" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2">' +
+      '<animate attributeName="x2" values="82;118;82" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+      '<animate attributeName="y2" values="98;82;98" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</line>'
+  ),
+
+  leg_curl: svgStage(
+    '<path d="M32 18 L32 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="70" cy="28" r="6.5" fill="#171B17"/>' +
+    '<path d="M70 36 L68 64 L66 102 M68 42 L44 52 L34 52" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M68 64 L74 82 L74 100" fill="none" stroke="#6D5AE6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M68 64 L72 83 L74 100; M68 64 L74 84 L96 72; M68 64 L72 83 L74 100" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  pallof: svgStage(
+    '<path d="M32 18 L32 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="78" cy="26" r="6.5" fill="#171B17"/>' +
+    '<path d="M78 34 L78 66 L70 102 M78 66 L86 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M78 44 L88 48" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M78 44 L86 48; M78 44 L114 44; M78 44 L86 48" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<line x1="34" y1="48" x2="86" y2="48" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2">' +
+      '<animate attributeName="x2" values="86;114;86" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</line>'
+  ),
+
+  roman_chair: svgStage(
+    '<path d="M48 34 L48 104 M48 48 L72 48" fill="none" stroke="#D5DBD2" stroke-width="6" stroke-linecap="round"/>' +
+    '<circle cx="62" cy="28" r="6.5" fill="#171B17"/>' +
+    '<path d="M62 36 L62 66" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<path d="M62 66 L64 96" fill="none" stroke="#6D5AE6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M62 66 L64 96; M62 66 L88 60 L90 78; M62 66 L64 96" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  spin_bike: svgStage(
+    '<path d="M44 102 L68 78 L104 78 L116 102 M68 78 L62 52 M104 78 L108 48 L96 48" fill="none" stroke="#9BA39B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="110" cy="86" r="14" fill="none" stroke="#6D5AE6" stroke-width="3.5"/>' +
+    '<circle cx="62" cy="30" r="6.5" fill="#171B17"/>' +
+    '<path d="M62 38 L70 60 M68 42 L96 48" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 78 84; 360 78 84" dur="1.4s" repeatCount="indefinite"/>' +
+      '<circle cx="78" cy="84" r="5" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+      '<line x1="78" y1="84" x2="78" y2="96" stroke="#171B17" stroke-width="3" stroke-linecap="round"/>' +
+    '</g>'
+  ),
+
+  stepper: svgStage(
+    '<path d="M54 102 L64 76 L96 76 L106 102" fill="none" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="80" cy="24" r="6.5" fill="#171B17"/>' +
+    '<path d="M80 32 L80 60" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<path d="M80 60 L66 78 L66 94 M80 60 L94 74 L94 86" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M80 60 L66 78 L66 94 M80 60 L94 74 L94 84; M80 60 L66 74 L66 84 M80 60 L94 78 L94 94; M80 60 L66 78 L66 94 M80 60 L94 74 L94 84" dur="1.2s" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<rect x="58" y="92" width="16" height="4" rx="2" fill="#B7F046"><animate attributeName="y" values="94;84;94" dur="1.2s" repeatCount="indefinite"/></rect>' +
+    '<rect x="86" y="84" width="16" height="4" rx="2" fill="#6D5AE6"><animate attributeName="y" values="84;94;84" dur="1.2s" repeatCount="indefinite"/></rect>'
+  ),
+
+  floor_press: svgStage(
+    '<circle cx="38" cy="94" r="6.5" fill="#171B17"/>' +
+    '<path d="M46 96 L84 96 L104 76 L116 102" fill="none" stroke="#171B17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M56 94 L46 84 L56 72" fill="none" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M56 94 L46 94 L56 80; M56 94 L56 64 L56 54; M56 94 L46 94 L56 80" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<rect x="49" y="75" width="14" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5">' +
+      '<animate attributeName="y" values="76;49;76" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</rect>'
+  ),
+
+  incline_pushup: svgStage(
+    '<rect x="104" y="64" width="32" height="40" rx="4" fill="#D5DBD2"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 40 102; 12 40 102; 0 40 102" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="96" cy="48" r="6.5" fill="#171B17"/>' +
+      '<path d="M40 102 L92 56" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '</g>' +
+    '<path d="M88 60 L108 64" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M88 60 L108 64; M92 70 L108 64; M88 60 L108 64" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</path>'
+  ),
+
+  db_row: svgStage(
+    '<rect x="82" y="68" width="42" height="36" rx="4" fill="#D5DBD2"/>' +
+    '<circle cx="106" cy="40" r="6.5" fill="#171B17"/>' +
+    '<path d="M100 46 L68 58 M94 48 L96 68 M72 58 L86 68 L86 68 M68 58 L58 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M90 50 L88 86" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M90 50 L88 86; M90 50 L74 58; M90 50 L88 86" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<rect x="82" y="84" width="12" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5">' +
+      '<animate attributeName="y" values="84;56;84" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<animate attributeName="x" values="82;68;82" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</rect>'
+  ),
+
+  renegade_row: svgStage(
+    '<rect x="98" y="64" width="36" height="40" rx="4" fill="#D5DBD2"/>' +
+    '<circle cx="94" cy="44" r="6.5" fill="#171B17"/>' +
+    '<path d="M36 102 L90 52 M88 54 L106 64" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M88 54 L102 64" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M88 54 L102 64; M88 54 L76 48; M88 54 L102 64" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<rect x="96" y="60" width="11" height="5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5">' +
+      '<animate attributeName="x" values="96;70;96" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+      '<animate attributeName="y" values="60;45;60" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</rect>'
+  ),
+
+  shoulder_press: svgStage(
+    '<path d="M62 46 L62 80 L94 80 M68 80 L68 104 M90 80 L90 104" fill="none" stroke="#D5DBD2" stroke-width="5" stroke-linecap="round"/>' +
+    '<circle cx="78" cy="36" r="6.5" fill="#171B17"/>' +
+    '<path d="M78 44 L78 76 L98 76 L100 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M78 48 L64 46 L64 34" fill="none" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M78 48 L62 48 L62 34; M78 48 L74 28 L76 14; M78 48 L62 48 L62 34" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<rect x="56" y="30" width="12" height="5.5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5">' +
+      '<animate attributeName="y" values="30;10;30" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<animate attributeName="x" values="56;70;56" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</rect>'
+  ),
+
+  lateral_raise: svgStage(
+    '<circle cx="80" cy="24" r="6.5" fill="#171B17"/>' +
+    '<path d="M80 32 L80 66 L72 102 M80 66 L88 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 72 38; 78 72 38; 0 72 38" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<path d="M72 38 L66 64" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="61" y="62" width="10" height="5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 88 38; -78 88 38; 0 88 38" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<path d="M88 38 L94 64" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="89" y="62" width="10" height="5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>'
+  ),
+
+  bicep_curl: svgStage(
+    '<circle cx="76" cy="24" r="6.5" fill="#171B17"/>' +
+    '<path d="M76 32 L76 66 L74 102" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<path d="M76 38 L74 54" stroke="#171B17" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 74 54; -115 74 54; 0 74 54" keyTimes="0;0.5;1" dur="1.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<path d="M74 54 L76 74" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="71" y="72" width="11" height="5.5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>'
+  ),
+
+  tricep_copa: svgStage(
+    '<path d="M62 48 L62 80 L94 80 M68 80 L68 104 M90 80 L90 104" fill="none" stroke="#D5DBD2" stroke-width="5" stroke-linecap="round"/>' +
+    '<circle cx="78" cy="38" r="6.5" fill="#171B17"/>' +
+    '<path d="M78 46 L78 76 L98 76 L100 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M78 46 L74 28" stroke="#171B17" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 74 28; -110 74 28; 0 74 28" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<path d="M74 28 L74 12" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="68" y="8" width="12" height="5.5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>'
+  ),
+
+  skullcrusher: svgStage(
+    '<circle cx="38" cy="94" r="6.5" fill="#171B17"/>' +
+    '<path d="M46 96 L84 96 L104 76 L116 102" fill="none" stroke="#171B17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M56 94 L56 70" stroke="#171B17" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 56 70; -100 56 70; 0 56 70" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<path d="M56 70 L56 50" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="50" y="46" width="12" height="5.5" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '</g>'
+  ),
+
+  tricep_pushdown: svgStage(
+    '<path d="M114 14 L114 104 M98 16 L118 16" fill="none" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="70" cy="28" r="6.5" fill="#171B17"/>' +
+    '<path d="M68 36 L68 66 L64 102 M68 42 L74 56" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 74 56; 70 74 56; 0 74 56" keyTimes="0;0.5;1" dur="1.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<path d="M74 56 L92 50" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round"/>' +
+    '</g>' +
+    '<line x1="102" y1="16" x2="92" y2="50" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2">' +
+      '<animate attributeName="x2" values="92;74;92" keyTimes="0;0.5;1" dur="1.9s" repeatCount="indefinite"/>' +
+      '<animate attributeName="y2" values="50;74;50" keyTimes="0;0.5;1" dur="1.9s" repeatCount="indefinite"/>' +
+    '</line>'
+  ),
+
+  machine_chest_press: svgStage(
+    '<path d="M48 40 L48 80 L84 80" fill="none" stroke="#D5DBD2" stroke-width="6" stroke-linecap="round"/>' +
+    '<circle cx="58" cy="34" r="6.5" fill="#171B17"/>' +
+    '<path d="M56 42 L56 76 L84 76 L88 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M58 48 L78 50" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M58 48 L72 52; M58 48 L96 46; M58 48 L72 52" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<rect x="70" y="44" width="6" height="14" rx="2" fill="#B7F046" stroke="#171B17" stroke-width="1.5">' +
+      '<animate attributeName="x" values="70;94;70" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</rect>'
+  ),
+
+  lat_pulldown: svgStage(
+    '<path d="M40 16 L120 16 M44 16 L44 104" fill="none" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="64" y="80" width="32" height="24" rx="3" fill="#D5DBD2"/>' +
+    '<circle cx="80" cy="46" r="6.5" fill="#171B17"/>' +
+    '<path d="M80 54 L80 80" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<line x1="80" y1="16" x2="80" y2="26" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2">' +
+      '<animate attributeName="y2" values="26;54;26" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<path d="M72 56 L62 28 M88 56 L98 28" fill="none" stroke="#6D5AE6" stroke-width="4.2" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M72 56 L64 26 M88 56 L96 26; M72 56 L62 54 M88 56 L98 54; M72 56 L64 26 M88 56 L96 26" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<line x1="58" y1="26" x2="102" y2="26" stroke="#171B17" stroke-width="3.5" stroke-linecap="round">' +
+      '<animate attributeName="y1" values="26;54;26" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<animate attributeName="y2" values="26;54;26" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</line>'
+  ),
+
+  cable_row: svgStage(
+    '<path d="M32 18 L32 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="88" cy="30" r="6.5" fill="#171B17"/>' +
+    '<path d="M88 38 L88 68 L80 102 M88 68 L96 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M86 44 L56 48" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M86 44 L56 48; M86 44 L86 52; M86 44 L56 48" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<line x1="34" y1="48" x2="56" y2="48" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2">' +
+      '<animate attributeName="x2" values="56;86;56" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</line>'
+  ),
+
+  pec_deck: svgStage(
+    '<circle cx="80" cy="32" r="6.5" fill="#171B17"/>' +
+    '<path d="M80 40 L80 76 L68 102 M80 76 L92 102" fill="none" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<path d="M72 44 L48 44 L48 34 M88 44 L112 44 L112 34" fill="none" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<animate attributeName="d" values="M72 44 L46 44 L46 34 M88 44 L114 44 L114 34; M72 44 L76 48 L76 36 M88 44 L84 48 L84 36; M72 44 L46 44 L46 34 M88 44 L114 44 L114 34" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>'
+  ),
+
+  face_pull: svgStage(
+    '<path d="M32 14 L32 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="90" cy="30" r="6.5" fill="#171B17"/>' +
+    '<path d="M90 38 L92 68 L84 102 M92 68 L100 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M88 42 L56 34" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M88 42 L56 34; M88 42 L84 30; M88 42 L56 34" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+    '</path>' +
+    '<line x1="34" y1="24" x2="56" y2="34" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2">' +
+      '<animate attributeName="x2" values="56;84;56" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+      '<animate attributeName="y2" values="34;30;34" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>' +
+    '</line>'
+  ),
+
+  pullover: svgStage(
+    '<path d="M32 14 L32 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="88" cy="32" r="6.5" fill="#171B17"/>' +
+    '<path d="M88 40 L84 68 L78 102 M84 68 L92 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 86 42; -70 86 42; 0 86 42" keyTimes="0;0.5;1" dur="2.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<path d="M86 42 L54 32" stroke="#6D5AE6" stroke-width="4.5" stroke-linecap="round"/>' +
+    '</g>'
+  ),
+
+  cable_crunch: svgStage(
+    '<path d="M38 14 L38 104" stroke="#9BA39B" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M80 102 L98 102" stroke="#171B17" stroke-width="5" stroke-linecap="round"/>' +
+    '<g><animateTransform attributeName="transform" type="rotate" values="0 80 86; -38 80 86; 0 80 86" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>' +
+      '<circle cx="76" cy="48" r="6.5" fill="#171B17"/>' +
+      '<path d="M80 86 L78 56" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<path d="M76 58 L66 50" stroke="#6D5AE6" stroke-width="4" stroke-linecap="round"/>' +
+    '</g>' +
+    '<line x1="40" y1="20" x2="66" y2="50" stroke="#B7F046" stroke-width="2" stroke-dasharray="3 2"/>'
+  ),
+
+  farmer_walk: svgStage(
+    '<circle cx="80" cy="24" r="6.5" fill="#171B17"/>' +
+    '<path d="M80 32 L80 64" stroke="#171B17" stroke-width="5.5" stroke-linecap="round"/>' +
+    '<path d="M80 38 L80 58" stroke="#171B17" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="74" y="56" width="12" height="6" rx="2.5" fill="#B7F046" stroke="#171B17" stroke-width="1.5"/>' +
+    '<path d="M80 64 L66 102 M80 64 L94 102" fill="none" stroke="#171B17" stroke-width="5" stroke-linecap="round">' +
+      '<animate attributeName="d" values="M80 64 L66 102 M80 64 L94 102; M80 64 L94 102 M80 64 L66 102; M80 64 L66 102 M80 64 L94 102" dur="1.2s" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<path d="M104 94 L126 94 M120 89 L126 94 L120 99" fill="none" stroke="#6D5AE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+  )
+};
+
+const EJ_ANIM_INFO = {
+  m_c1_v0: { type: "squat", musculo: "Cuádriceps y Glúteos", tips: ["Pies al ancho de hombros, puntas ligeramente afuera.", "Baja controlado en 3 segundos hasta rozar la silla.", "Empuja el suelo con toda la planta del pie al subir."] },
+  m_c1_v1: { type: "squat", musculo: "Cuádriceps y Core", tips: ["Sostén 1 mancuerna pegada al pecho con codos abajo.", "Mantén pausa firme de 2 segundos abajo sin rebotar.", "Espalda neutra y mirada al frente."] },
+  m_c2_v0: { type: "bird_dog", musculo: "Core y Zona Lumbar", tips: ["Manos bajo hombros y rodillas bajo caderas.", "Extiende brazo y pierna contraria sin rotar la cadera.", "Sostén 2 segundos arriba apretando abdomen."] },
+  m_c2_v1: { type: "dead_bug", musculo: "Abdomen Profundo", tips: ["Pega la espalda baja contra el suelo en todo momento.", "Baja brazo y pierna opuesta lento sin despegar lumbares.", "Exhala al extender para activar el core."] },
+  m_c3_v0: { type: "hip_thrust", musculo: "Glúteos e Isquios", tips: ["Apoya la parte alta de la espalda en el borde del sofá.", "Sube la cadera hasta formar una línea recta hombros-rodillas.", "Pausa 3 segundos arriba apretando glúteos."] },
+  m_c3_v1: { type: "glute_bridge_1leg", musculo: "Glúteo Unilateral", tips: ["Una pierna extendida al frente o arriba.", "Empuja desde el talón del pie apoyado.", "Evita que la cadera se incline hacia un lado."] },
+  m_c4_v0: { type: "calf_raise", musculo: "Pantorrillas", tips: ["Sube lo más alto posible sobre la punta de los pies.", "Haz pausa de 2 segundos arriba en cada repetición.", "Baja lento sin rebotar."] },
+  m_c4_v1: { type: "calf_raise", musculo: "Pantorrillas (1 pierna)", tips: ["Apoya una mano en la pared para equilibrio.", "Sostén la mancuerna del mismo lado que trabaja.", "Controla todo el recorrido de subida y bajada."] },
+  m_c5_v0: { type: "lunge", musculo: "Pierna y Glúteo", tips: ["Da un paso amplio y mantén el torso erguido.", "Baja vertical llevando la rodilla trasera hacia el piso.", "Sube empujando con el talón de la pierna delantera."] },
+  m_c5_v1: { type: "bulgarian", musculo: "Glúteo y Cuádriceps", tips: ["Apoya el empeine trasero en la silla o sofá.", "Inclina ligeramente el torso y baja controlado.", "Cuida que la rodilla delantera siga la línea del pie."] },
+
+  m_g1_v0: { type: "leg_ext", musculo: "Cuádriceps", tips: ["Pega bien la espalda al respaldo de la máquina.", "Extiende las rodillas por completo y sostén 2 segundos arriba.", "Baja controlado sin soltar el peso de golpe."] },
+  m_g1_v1: { type: "bulgarian", musculo: "Glúteo y Cuádriceps", tips: ["Apoya el pie trasero sobre el banco plano.", "Baja vertical controlando el equilibrio.", "Empuja fuerte con la pierna delantera."] },
+  m_g2_v0: { type: "glute_kickback", musculo: "Glúteo Mayor", tips: ["Engancha el accesorio de pie en la polea baja.", "Extiende la pierna hacia atrás sin arquear la cintura.", "Aprieta el glúteo 1 segundo al final del recorrido."] },
+  m_g2_v1: { type: "hip_abduction", musculo: "Glúteo Medio", tips: ["Colócate de lado a la torre de polea baja.", "Abre la pierna recta hacia un lado sin inclinar el torso.", "Regresa despacio resistiendo el cable."] },
+  m_g3_v0: { type: "leg_curl", musculo: "Isquiotibiales", tips: ["Engancha el tobillo en la polea baja frente a la torre.", "Flexiona la rodilla llevando el talón hacia el glúteo.", "Mantén el muslo fijo sin mover la cadera."] },
+  m_g3_v1: { type: "lunge", musculo: "Pierna y Glúteo", tips: ["Mantén el torso firme frente al espejo.", "Baja en vertical hasta casi tocar el piso con la rodilla trasera.", "Sube con fuerza desde el talón delantero."] },
+  m_g4_v0: { type: "pallof", musculo: "Core Antirrotación", tips: ["Colócate de lado a la polea media a la altura del pecho.", "Extiende los brazos al frente evitando que el cable te gire.", "Mantén abdomen y glúteos bien firmes."] },
+  m_g4_v1: { type: "roman_chair", musculo: "Abdomen Inferior", tips: ["Apoya antebrazos y pega la espalda baja al respaldo.", "Sube las rodillas hacia el pecho sin columpiarte.", "Baja lento controlando el descenso."] },
+  m_g5_v0: { type: "spin_bike", musculo: "Cardio Metabólico", tips: ["Ajusta el asiento a la altura de tu cadera y manubrio alto.", "Mantén cadencia constante y respiración fluida.", "Realízalo una sola vez al finalizar las vueltas de fuerza."] },
+  m_g5_v1: { type: "stepper", musculo: "Cardio y Pierna", tips: ["4 min continuos en escaladora de pistones sin recargarte.", "Pasa directo a 6 min de bicicleta spinning.", "Mantén postura erguida todo el tiempo."] },
+
+  j_c1_v0: { type: "floor_press", musculo: "Pecho y Tríceps", tips: ["Acostado con rodillas flexionadas y espalda neutra.", "Baja hasta que los codos toquen suavemente el piso (pausa 1s).", "Empuja las mancuernas hacia arriba sin chocarlas."] },
+  j_c1_v1: { type: "incline_pushup", musculo: "Pecho, Hombro y Core", tips: ["Manos firmes al borde del sofá o banco estable.", "Cuerpo recto como tabla desde cabeza hasta talones.", "Baja el pecho al borde y empuja fuerte."] },
+  j_c2_v0: { type: "db_row", musculo: "Espalda Dorsal", tips: ["Apoya una mano y una rodilla sobre la silla.", "Jala la mancuerna hacia tu cadera (no hacia el hombro).", "Sostén 2 segundos arriba apretando la espalda."] },
+  j_c2_v1: { type: "db_row", musculo: "Espalda Media", tips: ["Pecho apoyado o torso inclinado con espalda recta.", "Jala ambas mancuernas hacia atrás juntando escápulas.", "Haz una breve pausa arriba antes de bajar."] },
+  j_c3_v0: { type: "shoulder_press", musculo: "Hombros (Deltoides)", tips: ["Pega la espalda al respaldo de la silla.", "Empuja las mancuernas arriba sin arquear la zona lumbar.", "Baja controlado hasta la altura de las orejas."] },
+  j_c3_v1: { type: "lateral_raise", musculo: "Hombro Lateral", tips: ["Codos ligeramente flexionados.", "Sube los brazos hacia los lados hasta la altura de los hombros.", "Baja despacio resistiendo la gravedad."] },
+  j_c4_v0: { type: "bicep_curl", musculo: "Bíceps y Tríceps", tips: ["Primero haz el curl pegando codos a los costados sin balanceo.", "Luego siéntate y haz extensión copa tras la nuca.", "Mantén codos apuntando al frente/arriba en la copa."] },
+  j_c4_v1: { type: "bicep_curl", musculo: "Bíceps y Tríceps", tips: ["Curl martillo con palmas viéndose entre sí.", "En la patada de tríceps, fija el codo arriba y extiende atrás.", "Controla cada repetición sin impulso."] },
+  j_c5_v0: { type: "plank", musculo: "Core Completo", tips: ["Codos justo debajo de los hombros.", "Aprieta abdomen y glúteos para no hundir la cintura.", "Respira de forma continua durante los 35-45 segundos."] },
+  j_c5_v1: { type: "dead_bug", musculo: "Abdomen Profundo", tips: ["Espalda baja sellada contra el suelo.", "Extiende brazo y pierna opuesta lentamente.", "Evita despegar las lumbares al bajar la pierna."] },
+
+  j_g1_v0: { type: "machine_chest_press", musculo: "Pecho", tips: ["Ajusta el asiento para que los agarres queden a mitad del pecho.", "Empuja al frente sin despegar los hombros del respaldo.", "Regresa lento contando 3 segundos."] },
+  j_g1_v1: { type: "machine_chest_press", musculo: "Pecho y Core", tips: ["Coloca un pie adelante y otro atrás para estabilidad.", "Empuja los manerales al frente a la altura del pecho.", "Controla el regreso sin que se adelanten los hombros."] },
+  j_g2_v0: { type: "lat_pulldown", musculo: "Espalda (Dorsales)", tips: ["Saca el pecho y jala la barra hacia la parte alta/clavícula.", "Lleva los codos hacia abajo y atrás sin columpiarte.", "Sube controlado estirando la espalda arriba."] },
+  j_g2_v1: { type: "cable_row", musculo: "Espalda Media", tips: ["Torso erguido, pecho abierto.", "Jala el agarre hacia el abdomen juntando escápulas 2 segundos.", "Evita encorvar los hombros hacia adelante."] },
+  j_g3_v0: { type: "pec_deck", musculo: "Pecho", tips: ["Codos ligeramente flexionados a la altura del pecho.", "Cierra los brazos al frente y sostén 2 segundos.", "Abre lento sintiendo el estiramiento controlado."] },
+  j_g3_v1: { type: "pec_deck", musculo: "Pecho Unilateral", tips: ["De pie frente o de lado a la polea media.", "Cruza el brazo frente a tu pecho apretando el pectoral.", "Regresa con control sin girar el tronco."] },
+  j_g4_v0: { type: "face_pull", musculo: "Hombro Posterior y Postura", tips: ["Polea alta con cuerda, toma con pulgares hacia atrás.", "Jala hacia la frente abriendo los codos hacia los lados.", "Aprieta la parte alta de la espalda 1 segundo."] },
+  j_g4_v1: { type: "lateral_raise", musculo: "Hombro Lateral", tips: ["Eleva el brazo lateralmente hasta la altura del hombro.", "Mantén el hombro abajo (sin encoger hacia la oreja).", "Baja lento controlando la tensión del cable o mancuerna."] },
+  j_g5_v0: { type: "cable_crunch", musculo: "Abdomen", tips: ["Sostén la cuerda junto a tu frente o sienes.", "Enrolla la columna llevando las costillas hacia la pelvis.", "No jales con los brazos; el movimiento nace del abdomen."] },
+  j_g5_v1: { type: "db_row", musculo: "Espalda y Core", tips: ["Primero realiza el remo a 1 brazo apoyado en banco plano.", "Después pasa a la silla romana elevando rodillas controlado.", "Mantén ritmo fluido entre ambos."] },
+
+  s_g1_v0: { type: "leg_ext", musculo: "Cuádriceps", tips: ["Espalda firme en el respaldo.", "Sostén 2 segundos arriba en cada extensión.", "Baja en 2-3 segundos sin soltar el peso."] },
+  s_g1_v1: { type: "glute_kickback", musculo: "Glúteo y Femoral", tips: ["Usa el aditamento en el pie desde la polea baja.", "Extiende atrás sin doblar la espalda baja.", "Controla el regreso hacia adelante."] },
+  s_g2_v0: { type: "lat_pulldown", musculo: "Dorsales", tips: ["Agarre cerrado con palmas enfrentadas o supinas.", "Jala hacia la parte alta del pecho sacando pecho.", "Controla la subida hasta estirar los brazos."] },
+  s_g2_v1: { type: "pullover", musculo: "Dorsales y Core", tips: ["Brazos casi rectos (codos apenas flexionados).", "Lleva la cuerda desde arriba en arco hasta los muslos.", "Mantén el abdomen firme sin balancear el torso."] },
+  s_g3_v0: { type: "machine_chest_press", musculo: "Pecho", tips: ["Un pie adelante y otro atrás para dar soporte a la columna.", "Empuja firme hacia el frente.", "Regresa despacio manteniendo tensión."] },
+  s_g3_v1: { type: "floor_press", musculo: "Pecho", tips: ["Acostado en banco plano con pies firmes en el piso.", "Baja las mancuernas a los lados del pecho.", "Empuja hacia arriba con control."] },
+  s_g4_v0: { type: "cable_row", musculo: "Espalda Media", tips: ["Polea a la altura del pecho, torso firme.", "Saca pecho y jala hacia ti apretando escápulas.", "Extiende brazos controlado al frente."] },
+  s_g4_v1: { type: "db_row", musculo: "Espalda Unilateral", tips: ["Apoya rodilla y mano en el banco plano.", "Jala la mancuerna hacia la cadera.", "Mantén la espalda paralela al piso."] },
+  s_g5_v0: { type: "spin_bike", musculo: "Cardio Intervalos", tips: ["40 seg de pedaleo firme + 20 seg suave durante 10 min.", "Manubrio alto y hombros relajados.", "Solo se hace 1 vez al final del circuito."] },
+  s_g5_v1: { type: "spin_bike", musculo: "Cardio Continuo", tips: ["12 minutos a ritmo constante y cómodo.", "Mantén espalda recta y respiración nasal/fluida.", "Ideal para cerrar el entrenamiento metabólico."] },
+
+  s_c1_v0: { type: "sumo_squat", musculo: "Aductores, Glúteo y Pierna", tips: ["Abre el compás más ancho que los hombros, puntas afuera.", "Baja vertical manteniendo las rodillas alineadas con los pies.", "Sube apretando glúteos."] },
+  s_c1_v1: { type: "squat", musculo: "Pierna y Glúteo", tips: ["Baja controlado en 3 segundos hasta rozar la silla.", "No te sientes por completo; toca y sube.", "Mantén el pecho erguido."] },
+  s_c2_v0: { type: "floor_press", musculo: "Pecho, Tríceps y Glúteo", tips: ["Mantén la cadera arriba en puente de glúteo.", "Empuja las mancuernas con palmas enfrentadas (agarre neutro).", "Baja codos al piso y vuelve a empujar."] },
+  s_c2_v1: { type: "incline_pushup", musculo: "Pecho y Core", tips: ["Manos en el borde del sofá, abdomen bien firme.", "Baja el pecho controlado hacia el asiento.", "Empuja manteniendo el cuerpo alineado."] },
+  s_c3_v0: { type: "step_up", musculo: "Cuádriceps y Glúteo", tips: ["Sube al escalón empujando con el talón del pie de arriba.", "Evita impulsarte con el pie que queda abajo.", "Baja controlado alternando o completando un lado."] },
+  s_c3_v1: { type: "lunge", musculo: "Pierna y Glúteo", tips: ["Da un paso atrás y baja vertical.", "Cuida que la rodilla delantera no colapse hacia adentro.", "Regresa empujando con la pierna de adelante."] },
+  s_c4_v0: { type: "db_row", musculo: "Espalda Dorsal", tips: ["Espalda horizontal apoyada en silla.", "Jala hacia la cadera y haz pausa de 2 segundos arriba.", "Baja lento estirando el dorsal."] },
+  s_c4_v1: { type: "renegade_row", musculo: "Espalda y Core", tips: ["En plancha inclinada apoyado en el sofá.", "Alterna el jalón de cada brazo sin girar la cadera.", "Aprieta abdomen y glúteos para estabilizar."] },
+  s_c5_v0: { type: "dead_bug", musculo: "Core Profundo", tips: ["Espalda baja pegada al piso todo el tiempo.", "Movimiento lento y coordinado de brazo y pierna opuesta.", "Exhala al extender."] },
+  s_c5_v1: { type: "plank", musculo: "Core Completo", tips: ["Cuerpo recto de cabeza a talones.", "Contrae abdomen y glúteos sin dejar caer la cadera.", "Mantén 40 segundos continuos."] },
+
+  d_g1_v0: { type: "bicep_curl", musculo: "Bíceps", tips: ["Usa cuerda o barra corta en polea baja.", "Mantén los codos fijos a los costados del cuerpo.", "Sube controlado y baja resistiendo el cable."] },
+  d_g1_v1: { type: "bicep_curl", musculo: "Bíceps", tips: ["De pie con espalda recta sin balancear el torso.", "Sube las mancuernas girando palmas hacia arriba.", "Baja en 2-3 segundos."] },
+  d_g2_v0: { type: "tricep_pushdown", musculo: "Tríceps", tips: ["Codos pegados a las costillas sin moverlos adelante/atrás.", "Extiende por completo abajo abriendo ligeramente la cuerda.", "Regresa controlado hasta los 90 grados."] },
+  d_g2_v1: { type: "tricep_copa", musculo: "Tríceps", tips: ["Sentado en banco, 1 mancuerna a dos manos tras la nuca.", "Mantén los codos apuntando hacia arriba/adelante.", "Extiende por completo sobre la cabeza."] },
+  d_g3_v0: { type: "lateral_raise", musculo: "Hombro Lateral", tips: ["Cable desde la polea baja cruzando por delante o detrás.", "Eleva el brazo hacia un lado hasta la altura del hombro.", "Controla la bajada."] },
+  d_g3_v1: { type: "lateral_raise", musculo: "Hombro Lateral", tips: ["De pie o sentado, sube los brazos a los lados.", "No subas más arriba de los hombros ni encojas el cuello.", "Baja lento."] },
+  d_g4_v0: { type: "glute_kickback", musculo: "Glúteo y Cadera", tips: ["Aprovecha el accesorio de pie en polea baja.", "Haz patada atrás o abducción lateral controlada.", "Sin arquear la zona lumbar."] },
+  d_g4_v1: { type: "leg_ext", musculo: "Cuádriceps", tips: ["Sentado con espalda bien apoyada.", "Pausa de 2 segundos arriba en cada repetición.", "Baja lento."] },
+  d_g5_v0: { type: "spin_bike", musculo: "Cardio Continuo", tips: ["10 a 12 min continuos al terminar las vueltas.", "Ritmo constante con espalda recta.", "Manubrio alto para comodidad lumbar."] },
+  d_g5_v1: { type: "stepper", musculo: "Cardio Mixto", tips: ["5 min en escaladora + 6 min en bicicleta spinning.", "Mantén cadencia fluida sin sujetarte con fuerza.", "Cierre semanal cardiovascular."] },
+
+  d_c1_v0: { type: "hip_thrust", musculo: "Glúteos", tips: ["Acostado boca arriba con mancuernas sobre la cadera.", "Sube apretando glúteos y sostén 3 segundos arriba.", "No arquees de más la espalda baja."] },
+  d_c1_v1: { type: "hip_thrust", musculo: "Glúteos", tips: ["Espalda alta apoyada en el sofá, rodillas a 90° arriba.", "Pausa breve arriba apretando glúteos.", "Baja controlado."] },
+  d_c2_v0: { type: "bicep_curl", musculo: "Bíceps y Antebrazo", tips: ["Palmas enfrentadas (agarre neutro/martillo).", "Apoya la espalda en la pared para evitar impulso.", "Controla la bajada."] },
+  d_c2_v1: { type: "bicep_curl", musculo: "Bíceps", tips: ["Alterna un brazo a la vez.", "Gira la palma hacia arriba conforme subes la mancuerna.", "Baja lento."] },
+  d_c3_v0: { type: "tricep_copa", musculo: "Tríceps", tips: ["Sentado con respaldo, 1 mancuerna a dos manos tras la cabeza.", "Codos cerrados apuntando al techo.", "Extiende arriba con control."] },
+  d_c3_v1: { type: "skullcrusher", musculo: "Tríceps", tips: ["Acostado boca arriba, brazos verticales.", "Flexiona solo los codos llevando mancuernas hacia las sienes.", "Extiende arriba sin mover los hombros."] },
+  d_c4_v0: { type: "farmer_walk", musculo: "Agarre, Trapecio y Core", tips: ["Camina erguido sosteniendo ambas mancuernas (14 kg total).", "Hombros atrás y abajo, abdomen firme.", "Pasos cortos y estables durante 60 segundos."] },
+  d_c4_v1: { type: "lateral_raise", musculo: "Hombros y Trapecio", tips: ["12 elevaciones laterales hasta altura de hombros.", "Seguido de 15 encogimientos llevando hombros hacia orejas (pausa 2s).", "Sin balancear el cuerpo."] },
+  d_c5_v0: { type: "side_plank", musculo: "Oblicuos y Core", tips: ["Apoya el antebrazo bajo el hombro.", "Eleva la cadera formando una línea recta lateral.", "30 segundos por lado (puedes apoyar rodillas si lo necesitas)."] },
+  d_c5_v1: { type: "bird_dog", musculo: "Estabilidad Lumbar", tips: ["En 4 puntos, extiende brazo y pierna opuesta.", "Sostén 3 segundos arriba sin mover la pelvis.", "10 repeticiones controladas por lado."] }
+};
+
+function obtenerInfoAnim(ejId, varIdx) {
+  const key = ejId + "_v" + (varIdx || 0);
+  return EJ_ANIM_INFO[key] || { type: "squat", musculo: "Cuerpo completo", tips: ["Mantén postura estable y respiración continua.", "Controla la fase de bajada sin rebotar."] };
+}
+
+function obtenerSvgEjercicio(ejId, varIdx) {
+  const info = obtenerInfoAnim(ejId, varIdx);
+  return ANIM_SVGS[info.type] || ANIM_SVGS.squat;
+}
+
+let modalEjActual = null;
+function abrirModalEjercicio(ejId, varIdx) {
+  const plan = planDelDiaActivo();
+  const ej = plan.ejercicios.find(e => e.id === ejId);
+  if (!ej) return;
+  modalEjActual = { ejId, varIdx };
+  const opt = ej.opciones[varIdx] || ej.opciones[0];
+  const info = obtenerInfoAnim(ejId, varIdx);
+
+  document.getElementById("ejModalTitle").textContent = opt.n.replace(/^[0-9]+\.\s*/, "");
+  document.getElementById("ejModalStage").innerHTML = obtenerSvgEjercicio(ejId, varIdx);
+  document.getElementById("ejModalMusculo").textContent = info.musculo;
+  document.getElementById("ejModalDesc").textContent = opt.d;
+
+  const tipsEl = document.getElementById("ejModalTips");
+  tipsEl.innerHTML = info.tips.map(t => "<li>" + t + "</li>").join("");
+
+  document.querySelectorAll("#ejModalAB .ab-btn").forEach(btn => {
+    const v = parseInt(btn.dataset.v, 10);
+    btn.classList.toggle("activo", v === varIdx);
+    btn.onclick = () => {
+      if (!estado.varianteEj) estado.varianteEj = {};
+      estado.varianteEj[ejId] = v;
+      const nuevaOpt = ej.opciones[v] || ej.opciones[0];
+      const nuevoKeyPeso = ejId + "_v" + v;
+      const pesoGuardado = (estado.ultimosPesosEj && estado.ultimosPesosEj[nuevoKeyPeso]) || nuevaOpt.defKg || "";
+      const estActual = sesionActual[ejId] || { done: false, kg: "" };
+      sesionActual[ejId] = { done: estActual.done, kg: pesoGuardado };
+      guardarDatos();
+      pintarEjercicios();
+      abrirModalEjercicio(ejId, v);
+    };
+  });
+
+  document.getElementById("ejAnimModal").hidden = false;
+}
+
+function cerrarModalEjercicio() {
+  document.getElementById("ejAnimModal").hidden = true;
+  modalEjActual = null;
+}
+
+document.getElementById("ejModalClose").onclick = cerrarModalEjercicio;
+document.getElementById("ejAnimModal").onclick = (e) => {
+  if (e.target.id === "ejAnimModal") cerrarModalEjercicio();
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !document.getElementById("ejAnimModal").hidden) {
+    cerrarModalEjercicio();
+  }
+});
 
 /* Bottom Dock Navigation */
 function activarPantalla(idPantalla) {
