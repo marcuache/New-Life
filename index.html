@@ -2845,6 +2845,10 @@ function pintarEjercicios() {
           pintarVueltasCircuito();
           if (vueltasCompletadas < metaVueltas) {
             iniciarTimer(90, { autoReiniciarVuelta: true });
+            requestAnimationFrame(() => {
+              const tb = document.querySelector(".timer-bar");
+              if (tb) tb.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
           } else if (planTieneCierreCardio(plan)) {
             timerDisplay.classList.add("idle");
             timerDisplay.textContent = "¡Vueltas listas! Cierra con bici";
