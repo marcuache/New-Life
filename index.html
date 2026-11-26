@@ -1361,6 +1361,57 @@
     border-radius: 50%;
     background: var(--purple);
   }
+
+  /* Pantry / Meal Builder Checklist */
+  .ing-chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ing-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .ing-chip.activo {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .ing-chip-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #B5BEB4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+  .ing-chip.activo .ing-chip-dot {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--lime-dark);
+  }
+  .m-badge.match-full {
+    background: var(--lime);
+    color: var(--lime-dark);
+  }
+  .m-badge.match-part {
+    background: var(--blue-soft);
+    color: var(--blue-ink);
+  }
 </style>
 </head>
 <body>
@@ -1660,6 +1711,7 @@
       <button class="f-tab" data-cat="Comidas">Comidas fuertes</button>
       <button class="f-tab" data-cat="Cenas">Cenas ligeras</button>
       <button class="f-tab" data-cat="Colaciones">Snacks y Café</button>
+      <button class="f-tab" data-cat="Armar">Armar comida</button>
       <button class="f-tab" data-cat="Hija">Menú de mi hija</button>
       <button class="f-tab" data-cat="Super">Lista de súper</button>
     </div>
@@ -2295,6 +2347,55 @@ const RECETARIO = {
         "Cuece el pollo en agua con ajo, cebolla y sal; retira y desmenuza.",
         "En el mismo caldo cuece las verduras picadas por 12 minutos y sirve con el pollo, arroz, aguacate y limón."
       ]
+    },
+    {
+      n: "Albóndigas de res magra en caldillo de jitomate y calabacita",
+      shared: true, macro: "Carne molida · 42g Proteína",
+      ing: "500 g de carne molida 90/10, 2 cdas de avena molida (para ligar sin huevo), ajo, cebolla, 4 jitomates licuados, 2 calabacitas y chipotle suave opcional.",
+      pasos: [
+        "Mezcla la carne molida con avena molida, ajo picado, sal y comino; forma bolitas medianas.",
+        "Hierve el jitomate licuado con cebolla y un toque de chipotle; agrega las albóndigas y las calabacitas en cubos, tapa y cocina 18 min a fuego bajo.",
+        "Sirve con 1/2 taza de arroz o 2 tortillas de maíz."
+      ]
+    },
+    {
+      n: "Bowl estilo Burrito de carne molida magra y frijoles",
+      shared: true, macro: "Carne molida · Alta saciedad",
+      ing: "180 g de carne molida 90/10 sazonada con comino y pimentón, 1/2 taza de frijoles de la olla, lechuga picada, jitomate, cebolla, 1/4 de aguacate y limón.",
+      pasos: [
+        "Dora la carne molida en sartén sin aceite extra con comino, ajo en polvo y sal.",
+        "Arma un bowl con base de lechuga, frijoles calientes, la carne encima, pico de gallo y aguacate."
+      ]
+    },
+    {
+      n: "Tinga de pollo ligera al jitomate con tostadas horneadas",
+      shared: true, macro: "Pollo · Rinde varios días",
+      ing: "400 g de pechuga de pollo cocida y deshebrada, 4 jitomates, 1 cebolla fileteada, ajo, laurel, 1 chile chipotle (al gusto) y 3 tostadas horneadas.",
+      pasos: [
+        "Acitrona la cebolla fileteada con muy poco aceite en spray hasta que quede suave.",
+        "Licúa el jitomate con ajo y chipotle, viértelo sobre la cebolla y agrega el pollo deshebrado con laurel; cocina 10 minutos.",
+        "Sirve sobre tostadas horneadas con lechuga, queso panela desmoronado y aguacate."
+      ]
+    },
+    {
+      n: "Tacos dorados al sartén/airfryer de pollo con salsa verde",
+      shared: true, macro: "Pollo · Crujiente sin freír",
+      ing: "150 g de pechuga de pollo deshebrada, 3 tortillas de maíz, salsa verde casera (tomate verde, cilantro, ajo), lechuga y 40 g de queso panela.",
+      pasos: [
+        "Rellena las tortillas calientes con el pollo deshebrado y enróllalas.",
+        "Rocía ligeramente con aceite en spray y dóralas en airfryer (8 min a 190°C) o comal.",
+        "Sirve con lechuga picada, salsa verde y queso panela encima."
+      ]
+    },
+    {
+      n: "Tortitas de atún con avena y calabacita al sartén",
+      shared: false, macro: "Atún · 40g Proteína",
+      ing: "2 latas de atún en agua bien escurridas, 1/2 calabacita rallada y exprimida, 3 cdas de avena molida, 1 clara de huevo (o linaza hidratada), ajo en polvo y pimienta.",
+      pasos: [
+        "Mezcla el atún escurrido con la calabacita, avena, clara, ajo y sal hasta formar una masa manejable.",
+        "Forma 4 tortitas y dóralas 3-4 minutos por lado en sartén antiadherente.",
+        "Acompaña con ensalada verde y limón o aguacate."
+      ]
     }
   ],
   Cenas: [
@@ -2341,6 +2442,43 @@ const RECETARIO = {
       pasos: [
         "Cocina la sopa en caldito de jitomate natural durante 10 minutos.",
         "En tu tazón sirve menos pasta y mayor cantidad de pollo desmenuzado y queso panela."
+      ]
+    },
+    {
+      n: "Calabacitas rellenas de picadillo magro y queso panela",
+      shared: true, macro: "Carne molida · Baja en carbos",
+      ing: "2 calabacitas partidas a lo largo y ahuecadas, 150 g de carne molida magra 90/10 cocida, jitomate picado, cebolla y 50 g de queso panela.",
+      pasos: [
+        "Cuece las calabacitas al vapor o en microondas 4 minutos para suavizarlas.",
+        "Rellénalas con la carne molida guisada con jitomate y la pulpa de calabacita.",
+        "Cubre con queso panela y calienta tapado 3 minutos en sartén."
+      ]
+    },
+    {
+      n: "Salteado rápido de pollo con brócoli/ejotes, ajo y limón",
+      shared: true, macro: "Pollo · Cena limpia",
+      ing: "180 g de pechuga de pollo en cubos, 1.5 tazas de brócoli o ejotes, 1/2 pimiento, ajo picado, limón y salsa soya baja en sodio opcional.",
+      pasos: [
+        "Dora los cubos de pollo con ajo en sartén antiadherente.",
+        "Añade las verduras y saltea 5 minutos tapado hasta que queden al dente; termina con limón."
+      ]
+    },
+    {
+      n: "Bowl mediterráneo de atún con pepino, jitomate y panela",
+      shared: false, macro: "Atún · Sin cocinar en 5 min",
+      ing: "2 latas de atún en agua escurridas, 1/2 pepino en cubos, 1 jitomate, 50 g de queso panela, cebolla morada, limón, orégano y 1 cdita de aceite de oliva.",
+      pasos: [
+        "Mezcla todos los ingredientes en un tazón.",
+        "Aliña con limón, orégano, pimienta y 1 cucharadita de aceite de oliva."
+      ]
+    },
+    {
+      n: "Pimientos o jitomates rellenos de atún y aguacate",
+      shared: false, macro: "Atún · Ligero nocturno",
+      ing: "2 latas de atún en agua, 1/2 aguacate machacado (en lugar de mayonesa), apio o pepino picado, cilantro, limón y 2 pimientos o jitomates ahuecados.",
+      pasos: [
+        "Machaca el aguacate con limón y sal, y mézclalo con el atún y pepino picado.",
+        "Rellena los pimientos o jitomates frescos y sirve al momento."
       ]
     }
   ],
@@ -2475,6 +2613,7 @@ let estado = {
   ultimosPesosEj: {},
   habitosPorDia: {},
   superCheck: {},
+  despensaCheck: {},
   labsNuevos: {}
 };
 
@@ -2955,9 +3094,124 @@ function pintarHabitos() {
 }
 
 /* Nutrition & Shopping Section */
+const INGREDIENTES_ARMAR = [
+  { id: "pollo", label: "Pollo", keys: ["pollo", "pechuga"] },
+  { id: "molida", label: "Carne molida", keys: ["carne molida", "picadillo", "res magra"] },
+  { id: "atun", label: "Atún", keys: ["atún", "atun"] },
+  { id: "panela", label: "Queso panela / Oaxaca", keys: ["panela", "oaxaca", "queso"] },
+  { id: "pavo", label: "Jamón de pavo", keys: ["pavo"] },
+  { id: "huevo", label: "Huevo", keys: ["huevo", "clara"] },
+  { id: "calabacita", label: "Calabacita", keys: ["calabacita"] },
+  { id: "nopales", label: "Nopales", keys: ["nopales", "nopal"] },
+  { id: "pimiento", label: "Pimiento", keys: ["pimiento"] },
+  { id: "pepino", label: "Pepino / Lechuga", keys: ["pepino", "lechuga", "espinaca"] },
+  { id: "jitomate", label: "Jitomate", keys: ["jitomate"] },
+  { id: "aguacate", label: "Aguacate", keys: ["aguacate"] },
+  { id: "frijoles", label: "Frijoles / Lentejas", keys: ["frijoles", "lentejas"] },
+  { id: "arroz", label: "Arroz", keys: ["arroz"] },
+  { id: "tortilla", label: "Tortillas / Tostadas", keys: ["tortilla", "tostada"] },
+  { id: "avena", label: "Avena", keys: ["avena"] },
+  { id: "yogur", label: "Yogur griego", keys: ["yogur"] }
+];
+
 function pintarNutricion() {
   const cont = document.getElementById("nutritionContent");
   cont.innerHTML = "";
+
+  if (catNutricionActiva === "Armar") {
+    if (!estado.despensaCheck) estado.despensaCheck = {};
+    const activos = INGREDIENTES_ARMAR.filter(i => estado.despensaCheck[i.id]);
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="card-header">' +
+        '<div><h2>¿Qué tienes hoy en casa?</h2><div class="sub" style="margin-bottom:0">Palomea tus ingredientes para ver qué comidas puedes armar</div></div>' +
+        '<button class="t-chip" id="btnResetDespensa" style="background:var(--bg-soft);color:var(--ink);">Limpiar</button>' +
+      '</div>' +
+      '<div class="ing-chips-grid" id="gridDespensa"></div>';
+    cont.appendChild(card);
+
+    const grid = card.querySelector("#gridDespensa");
+    INGREDIENTES_ARMAR.forEach(ing => {
+      const on = !!estado.despensaCheck[ing.id];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ing-chip" + (on ? " activo" : "");
+      b.innerHTML = '<span class="ing-chip-dot">' + (on ? '✓' : '') + '</span><span>' + ing.label + '</span>';
+      b.onclick = () => {
+        estado.despensaCheck[ing.id] = !on;
+        guardarDatos();
+        pintarNutricion();
+      };
+      grid.appendChild(b);
+    });
+
+    card.querySelector("#btnResetDespensa").onclick = () => {
+      estado.despensaCheck = {};
+      guardarDatos();
+      pintarNutricion();
+    };
+
+    if (activos.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "card";
+      empty.innerHTML = '<div class="sub" style="margin-bottom:0;text-align:center;">Selecciona arriba 1 o más ingredientes (ej. <strong>Pollo</strong>, <strong>Carne molida</strong> o <strong>Atún</strong>) y aquí aparecerán tus opciones listas para cocinar.</div>';
+      cont.appendChild(empty);
+      return;
+    }
+
+    const todas = [];
+    ["Desayunos", "Comidas", "Cenas", "Colaciones"].forEach(cat => {
+      (RECETARIO[cat] || []).forEach(r => {
+        const txt = (r.n + " " + r.ing).toLowerCase();
+        const hits = activos.filter(a => a.keys.some(k => txt.includes(k)));
+        if (hits.length > 0) {
+          todas.push({ cat, r, hits, score: hits.length / activos.length });
+        }
+      });
+    });
+
+    todas.sort((a, b) => b.hits.length - a.hits.length || b.score - a.score);
+
+    if (todas.length === 0) {
+      const none = document.createElement("div");
+      none.className = "card";
+      none.innerHTML = '<div class="sub" style="margin-bottom:0;text-align:center;">No encontré una receta exacta con esa combinación. Prueba marcar tu proteína base (Pollo, Carne molida o Atún).</div>';
+      cont.appendChild(none);
+      return;
+    }
+
+    todas.forEach(item => {
+      const r = item.r;
+      const cardR = document.createElement("div");
+      cardR.className = "meal-card";
+      const esExacta = item.hits.length >= Math.min(activos.length, 3);
+      cardR.innerHTML =
+        '<div class="meal-top">' +
+          '<div>' +
+            '<div class="meal-tags">' +
+              '<span class="m-badge ' + (esExacta ? 'match-full' : 'match-part') + '">Coincide con ' + item.hits.map(h => h.label).join(", ") + '</span>' +
+              '<span class="m-badge macro">' + item.cat + '</span>' +
+              (r.shared ? '<span class="m-badge shared">Comida compartida</span>' : '') +
+            '</div>' +
+            '<div class="meal-title">' + r.n + '</div>' +
+            '<div class="meal-ing">' + r.ing + '</div>' +
+          '</div>' +
+          '<div class="circle-btn" style="width:32px;height:32px;flex-shrink:0;">' +
+            '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="meal-steps">' +
+          '<ol>' + r.pasos.map(p => '<li>' + p + '</li>').join('') + '</ol>' +
+        '</div>';
+      cardR.querySelector(".meal-top").onclick = () => {
+        cardR.classList.toggle("open");
+      };
+      cont.appendChild(cardR);
+    });
+    return;
+  }
 
   if (catNutricionActiva === "Super") {
     const card = document.createElement("div");
