@@ -2652,7 +2652,9 @@ function pintarVueltasCircuito() {
 }
 
 function planTieneCierreCardio(plan) {
-  return !!(plan && plan.ejercicios && plan.ejercicios.length === 5 && /_g5$/.test(plan.ejercicios[4].id));
+  if (!plan || !plan.ejercicios || plan.ejercicios.length < 5) return false;
+  const ultimo = plan.ejercicios[plan.ejercicios.length - 1];
+  return !!(ultimo && ultimo.opciones && ultimo.opciones.some(o => /bicicleta|cierre:/i.test(o.n)));
 }
 
 function ejerciciosCircuito(plan) {
