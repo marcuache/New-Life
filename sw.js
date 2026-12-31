@@ -1,11 +1,16 @@
-const CACHE_NAME = "new-life-90-v12";
+const CACHE_NAME = "new-life-90-v13";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-180.png",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./assets/paper-desayuno.jpg",
+  "./assets/paper-comida.jpg",
+  "./assets/paper-cena.jpg",
+  "./assets/paper-cafe.jpg",
+  "./assets/paper-gym.jpg"
 ];
 
 self.addEventListener("install", event => {

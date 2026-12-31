@@ -1549,6 +1549,103 @@
     background: var(--blue-soft);
     color: var(--blue-ink);
   }
+
+  /* ================= PAPERCRAFT 3D CARDSTOCK THEME ================= */
+  body {
+    background-color: #E7EBE3;
+    background-image:
+      radial-gradient(rgba(23, 27, 23, 0.03) 1px, transparent 0),
+      radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+  .card, .metric-card, .goal-mini-card, .meal-card {
+    background: #FBFBF8;
+    border: 1.5px solid #D9DFD3;
+    border-bottom: 4px solid #C8CFC1;
+    box-shadow: 0 8px 20px rgba(23, 27, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .lime-card {
+    border: 1.5px solid #9ACC34;
+    border-bottom: 5px solid #82B322;
+    box-shadow: 0 12px 26px rgba(130, 179, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .lime-avatar, .lime-badge-pct, .day-pill-top, .circle-btn {
+    border: 1.5px solid rgba(23, 27, 23, 0.14);
+    border-bottom: 3px solid rgba(23, 27, 23, 0.2);
+    box-shadow: 0 3px 8px rgba(23, 27, 23, 0.08);
+  }
+  .timer-bar {
+    border: 1.5px solid #2A302A;
+    border-bottom: 5px solid #0B0D0B;
+    box-shadow: 0 10px 24px rgba(15, 20, 15, 0.18);
+  }
+  .btn-main {
+    border: 1.5px solid #171B17;
+    border-bottom: 4px solid #080A08;
+    box-shadow: 0 8px 18px rgba(23, 27, 23, 0.15);
+    transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+  }
+  .btn-main:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+  .lime-action-btn, .t-chip, .f-tab, .mode-opt, .ing-chip {
+    border-bottom: 3px solid rgba(23, 27, 23, 0.18);
+    transition: transform 0.1s ease;
+  }
+  .lime-action-btn:active, .t-chip:active, .f-tab:active, .mode-opt:active {
+    transform: translateY(1.5px);
+  }
+  .pill-row {
+    background: #F6F7F2;
+    border: 1.5px solid #DCE1D7;
+    border-bottom: 3px solid #CBD1C4;
+  }
+  .bottom-dock {
+    background: #FBFBF8;
+    border: 2px solid #171B17;
+    border-bottom: 5px solid #171B17;
+    box-shadow: 0 14px 32px rgba(15, 20, 15, 0.18);
+  }
+  .dock-btn {
+    border: 1.5px solid #DCE1D7;
+    border-bottom: 3px solid #C8CFC1;
+    background: #F6F7F2;
+  }
+  .dock-btn.activo {
+    background: var(--lime);
+    border: 1.5px solid #171B17;
+    border-bottom: 3px solid #171B17;
+  }
+  .paper-thumb {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1.5px solid #D9DFD3;
+    border-bottom: 3px solid #C8CFC1;
+    background: #F8F9F5;
+    box-shadow: 0 4px 10px rgba(23, 27, 23, 0.08);
+  }
+  .paper-thumb-sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1.5px solid #D9DFD3;
+    border-bottom: 3px solid #C8CFC1;
+    background: #F8F9F5;
+  }
+  .meal-top-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
 </style>
 </head>
 <body>
@@ -1684,9 +1781,12 @@
     <!-- Exercises Card -->
     <div class="card">
       <div class="card-header">
-        <div>
-          <h2 id="tituloDia">Rutina</h2>
-          <div class="sub" id="subDia" style="margin-bottom:0"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="assets/paper-gym.jpg" alt="Rutina" class="paper-thumb-sm" loading="lazy">
+          <div>
+            <h2 id="tituloDia">Rutina</h2>
+            <div class="sub" id="subDia" style="margin-bottom:0"></div>
+          </div>
         </div>
       </div>
       <div id="listaEjercicios"></div>
@@ -3494,19 +3594,30 @@ function pintarNutricion() {
     return;
   }
 
+  const PAPER_MEAL_IMG = {
+    Desayunos: "assets/paper-desayuno.jpg",
+    Comidas: "assets/paper-comida.jpg",
+    Cenas: "assets/paper-cena.jpg",
+    Colaciones: "assets/paper-cafe.jpg"
+  };
+  const mealThumb = PAPER_MEAL_IMG[catNutricionActiva] || "assets/paper-comida.jpg";
+
   const lista = RECETARIO[catNutricionActiva] || [];
   lista.forEach(r => {
     const card = document.createElement("div");
     card.className = "meal-card";
     card.innerHTML =
       '<div class="meal-top">' +
-        '<div>' +
-          '<div class="meal-tags">' +
-            '<span class="m-badge macro">' + r.macro + '</span>' +
-            (r.shared ? '<span class="m-badge shared">Comida compartida</span>' : '') +
+        '<div class="meal-top-left">' +
+          '<img src="' + mealThumb + '" alt="" class="paper-thumb" loading="lazy">' +
+          '<div style="min-width:0;">' +
+            '<div class="meal-tags">' +
+              '<span class="m-badge macro">' + r.macro + '</span>' +
+              (r.shared ? '<span class="m-badge shared">Comida compartida</span>' : '') +
+            '</div>' +
+            '<div class="meal-title">' + r.n + '</div>' +
+            '<div class="meal-ing">' + r.ing + '</div>' +
           '</div>' +
-          '<div class="meal-title">' + r.n + '</div>' +
-          '<div class="meal-ing">' + r.ing + '</div>' +
         '</div>' +
         '<div class="circle-btn" style="width:32px;height:32px;flex-shrink:0;">' +
           '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
