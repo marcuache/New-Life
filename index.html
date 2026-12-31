@@ -1552,71 +1552,106 @@
 
   /* ================= PAPERCRAFT 3D CARDSTOCK THEME ================= */
   body {
-    background-color: #E7EBE3;
+    background-color: #DFE4DA !important;
     background-image:
-      radial-gradient(rgba(23, 27, 23, 0.03) 1px, transparent 0),
-      radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0);
-    background-size: 16px 16px;
-    background-position: 0 0, 8px 8px;
+      radial-gradient(rgba(23, 27, 23, 0.045) 1px, transparent 0),
+      radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 0) !important;
+    background-size: 14px 14px !important;
+    background-position: 0 0, 7px 7px !important;
   }
   .card, .metric-card, .goal-mini-card, .meal-card {
-    background: #FBFBF8;
-    border: 1.5px solid #D9DFD3;
-    border-bottom: 4px solid #C8CFC1;
-    box-shadow: 0 8px 20px rgba(23, 27, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: #F8F7F2 !important;
+    border: 1.5px solid #CFD5C8 !important;
+    box-shadow:
+      0 5px 0 #C0C7B8,
+      0 12px 24px rgba(23, 27, 23, 0.10),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95) !important;
   }
   .lime-card {
-    border: 1.5px solid #9ACC34;
-    border-bottom: 5px solid #82B322;
-    box-shadow: 0 12px 26px rgba(130, 179, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    background: #B7F046 !important;
+    border: 1.5px solid #96C932 !important;
+    box-shadow:
+      0 6px 0 #7EB020,
+      0 16px 30px rgba(130, 179, 34, 0.30),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.6) !important;
   }
   .lime-avatar, .lime-badge-pct, .day-pill-top, .circle-btn {
-    border: 1.5px solid rgba(23, 27, 23, 0.14);
-    border-bottom: 3px solid rgba(23, 27, 23, 0.2);
-    box-shadow: 0 3px 8px rgba(23, 27, 23, 0.08);
+    border: 1.5px solid rgba(23, 27, 23, 0.16) !important;
+    box-shadow: 0 3px 0 rgba(23, 27, 23, 0.16), 0 6px 12px rgba(23, 27, 23, 0.10) !important;
+  }
+  .ico-circle {
+    border: 1.5px solid rgba(23, 27, 23, 0.10) !important;
+    box-shadow: 0 2.5px 0 rgba(23, 27, 23, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
   }
   .timer-bar {
-    border: 1.5px solid #2A302A;
-    border-bottom: 5px solid #0B0D0B;
-    box-shadow: 0 10px 24px rgba(15, 20, 15, 0.18);
+    background: #232823 !important;
+    border: 1.5px solid #383F38 !important;
+    box-shadow: 0 5px 0 #101310, 0 14px 26px rgba(15, 20, 15, 0.24) !important;
   }
   .btn-main {
-    border: 1.5px solid #171B17;
-    border-bottom: 4px solid #080A08;
-    box-shadow: 0 8px 18px rgba(23, 27, 23, 0.15);
-    transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+    background: #232823 !important;
+    border: 1.5px solid #171B17 !important;
+    box-shadow: 0 5px 0 #0B0D0B, 0 10px 20px rgba(23, 27, 23, 0.18) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
   }
   .btn-main:active {
-    transform: translateY(2px);
-    border-bottom-width: 2px;
+    transform: translateY(3px) !important;
+    box-shadow: 0 2px 0 #0B0D0B, 0 4px 10px rgba(23, 27, 23, 0.14) !important;
   }
-  .lime-action-btn, .t-chip, .f-tab, .mode-opt, .ing-chip {
-    border-bottom: 3px solid rgba(23, 27, 23, 0.18);
-    transition: transform 0.1s ease;
+  .lime-action-btn, .t-chip, .f-tab, .mode-opt, .ing-chip, .ab-btn {
+    border: 1.5px solid rgba(23, 27, 23, 0.16) !important;
+    box-shadow: 0 3px 0 rgba(23, 27, 23, 0.16) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
   }
-  .lime-action-btn:active, .t-chip:active, .f-tab:active, .mode-opt:active {
-    transform: translateY(1.5px);
+  .lime-action-btn:active, .t-chip:active, .f-tab:active, .mode-opt:active, .ing-chip:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 rgba(23, 27, 23, 0.16) !important;
   }
-  .pill-row {
-    background: #F6F7F2;
-    border: 1.5px solid #DCE1D7;
-    border-bottom: 3px solid #CBD1C4;
+  .pill-row, .pill-row.white {
+    background: #F4F3EC !important;
+    border: 1.5px solid #D3D9CB !important;
+    box-shadow: 0 3.5px 0 #C2C9B9, 0 6px 14px rgba(23, 27, 23, 0.06) !important;
+  }
+  .cal-day {
+    background: #F3F2EB !important;
+    border: 1.5px solid #D3D9CB !important;
+    box-shadow: 0 3px 0 #C2C9B9 !important;
+  }
+  .cal-day.trained-casa {
+    background: #B7F046 !important;
+    border-color: #88BA26 !important;
+    box-shadow: 0 3px 0 #76A61C !important;
+  }
+  .cal-day.trained-gym {
+    background: #6D5AE6 !important;
+    border-color: #5340CC !important;
+    box-shadow: 0 3px 0 #4230B0 !important;
+  }
+  .slider-track {
+    background: #E4E7DD !important;
+    box-shadow: inset 0 2px 4px rgba(23, 27, 23, 0.12) !important;
+  }
+  .slider-knob {
+    border: 2px solid #171B17 !important;
+    box-shadow: 0 2.5px 0 #171B17, 0 4px 8px rgba(0, 0, 0, 0.15) !important;
   }
   .bottom-dock {
-    background: #FBFBF8;
-    border: 2px solid #171B17;
-    border-bottom: 5px solid #171B17;
-    box-shadow: 0 14px 32px rgba(15, 20, 15, 0.18);
+    background: #232823 !important;
+    border: 2px solid #141714 !important;
+    box-shadow: 0 5px 0 #0D0F0D, 0 16px 34px rgba(15, 20, 15, 0.28) !important;
   }
   .dock-btn {
-    border: 1.5px solid #DCE1D7;
-    border-bottom: 3px solid #C8CFC1;
-    background: #F6F7F2;
+    background: #333A33 !important;
+    color: #E7EBE3 !important;
+    border: 1.5px solid #485148 !important;
+    box-shadow: 0 3px 0 #161916 !important;
   }
   .dock-btn.activo {
-    background: var(--lime);
-    border: 1.5px solid #171B17;
-    border-bottom: 3px solid #171B17;
+    background: #B7F046 !important;
+    color: #171B17 !important;
+    border: 1.5px solid #171B17 !important;
+    box-shadow: 0 3px 0 #7EB020 !important;
+    transform: translateY(-2px) scale(1.06) !important;
   }
   .paper-thumb {
     width: 58px;
@@ -1624,10 +1659,9 @@
     border-radius: 14px;
     object-fit: cover;
     flex-shrink: 0;
-    border: 1.5px solid #D9DFD3;
-    border-bottom: 3px solid #C8CFC1;
+    border: 1.5px solid #CFD5C8;
+    box-shadow: 0 3.5px 0 #C0C7B8, 0 6px 12px rgba(23, 27, 23, 0.10);
     background: #F8F9F5;
-    box-shadow: 0 4px 10px rgba(23, 27, 23, 0.08);
   }
   .paper-thumb-sm {
     width: 48px;
@@ -1635,8 +1669,8 @@
     border-radius: 13px;
     object-fit: cover;
     flex-shrink: 0;
-    border: 1.5px solid #D9DFD3;
-    border-bottom: 3px solid #C8CFC1;
+    border: 1.5px solid #CFD5C8;
+    box-shadow: 0 3px 0 #C0C7B8, 0 5px 10px rgba(23, 27, 23, 0.09);
     background: #F8F9F5;
   }
   .meal-top-left {
