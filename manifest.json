@@ -4,8 +4,8 @@
   "description": "Entrenamiento en casa con mancuernas, control metabólico de 90 días y menú empatado padre e hija.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F2F5F1",
-  "theme_color": "#16382A",
+  "background_color": "#EAEAE3",
+  "theme_color": "#EAEAE3",
   "orientation": "portrait-primary",
   "icons": [
     {
