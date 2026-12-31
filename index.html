@@ -1550,127 +1550,191 @@
     color: var(--blue-ink);
   }
 
-  /* ================= PAPERCRAFT 3D CARDSTOCK THEME ================= */
+  /* ================= STUDIO-LIT PAPERCRAFT 3D THEME ================= */
   body {
-    background-color: #DFE4DA !important;
+    background-color: #EAEAE3 !important;
     background-image:
-      radial-gradient(rgba(23, 27, 23, 0.045) 1px, transparent 0),
-      radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 0) !important;
-    background-size: 14px 14px !important;
-    background-position: 0 0, 7px 7px !important;
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 65%),
+      linear-gradient(180deg, #ECECE6 0%, #E2E3DC 100%) !important;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .card, .metric-card, .goal-mini-card, .meal-card {
-    background: #F8F7F2 !important;
-    border: 1.5px solid #CFD5C8 !important;
+    background: linear-gradient(180deg, #FAF9F5 0%, #F4F3EC 100%) !important;
+    border: none !important;
+    border-radius: 26px !important;
     box-shadow:
-      0 5px 0 #C0C7B8,
-      0 12px 24px rgba(23, 27, 23, 0.10),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.95) !important;
+      0 14px 30px rgba(38, 42, 34, 0.11),
+      0 4px 10px rgba(38, 42, 34, 0.07),
+      0 3px 0 #D8D9D0,
+      inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
   }
   .lime-card {
-    background: #B7F046 !important;
-    border: 1.5px solid #96C932 !important;
+    background: linear-gradient(180deg, #C1F555 0%, #B0E93D 100%) !important;
+    border: none !important;
+    border-radius: 28px !important;
     box-shadow:
-      0 6px 0 #7EB020,
-      0 16px 30px rgba(130, 179, 34, 0.30),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.6) !important;
+      0 16px 34px rgba(130, 179, 34, 0.28),
+      0 5px 12px rgba(96, 138, 18, 0.16),
+      0 4px 0 #8FC22E,
+      inset 0 2px 0 rgba(255, 255, 255, 0.65) !important;
   }
   .lime-avatar, .lime-badge-pct, .day-pill-top, .circle-btn {
-    border: 1.5px solid rgba(23, 27, 23, 0.16) !important;
-    box-shadow: 0 3px 0 rgba(23, 27, 23, 0.16), 0 6px 12px rgba(23, 27, 23, 0.10) !important;
+    border: none !important;
+    box-shadow:
+      0 6px 14px rgba(38, 42, 34, 0.12),
+      0 2px 0 rgba(0, 0, 0, 0.08),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.85) !important;
   }
-  .ico-circle {
-    border: 1.5px solid rgba(23, 27, 23, 0.10) !important;
-    box-shadow: 0 2.5px 0 rgba(23, 27, 23, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-  }
-  .timer-bar {
-    background: #232823 !important;
-    border: 1.5px solid #383F38 !important;
-    box-shadow: 0 5px 0 #101310, 0 14px 26px rgba(15, 20, 15, 0.24) !important;
-  }
-  .btn-main {
-    background: #232823 !important;
-    border: 1.5px solid #171B17 !important;
-    box-shadow: 0 5px 0 #0B0D0B, 0 10px 20px rgba(23, 27, 23, 0.18) !important;
-    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-  }
-  .btn-main:active {
-    transform: translateY(3px) !important;
-    box-shadow: 0 2px 0 #0B0D0B, 0 4px 10px rgba(23, 27, 23, 0.14) !important;
-  }
-  .lime-action-btn, .t-chip, .f-tab, .mode-opt, .ing-chip, .ab-btn {
-    border: 1.5px solid rgba(23, 27, 23, 0.16) !important;
-    box-shadow: 0 3px 0 rgba(23, 27, 23, 0.16) !important;
-    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-  }
-  .lime-action-btn:active, .t-chip:active, .f-tab:active, .mode-opt:active, .ing-chip:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 rgba(23, 27, 23, 0.16) !important;
-  }
-  .pill-row, .pill-row.white {
-    background: #F4F3EC !important;
-    border: 1.5px solid #D3D9CB !important;
-    box-shadow: 0 3.5px 0 #C2C9B9, 0 6px 14px rgba(23, 27, 23, 0.06) !important;
-  }
-  .cal-day {
-    background: #F3F2EB !important;
-    border: 1.5px solid #D3D9CB !important;
-    box-shadow: 0 3px 0 #C2C9B9 !important;
-  }
-  .cal-day.trained-casa {
-    background: #B7F046 !important;
-    border-color: #88BA26 !important;
-    box-shadow: 0 3px 0 #76A61C !important;
-  }
-  .cal-day.trained-gym {
-    background: #6D5AE6 !important;
-    border-color: #5340CC !important;
-    box-shadow: 0 3px 0 #4230B0 !important;
-  }
-  .slider-track {
-    background: #E4E7DD !important;
-    box-shadow: inset 0 2px 4px rgba(23, 27, 23, 0.12) !important;
-  }
-  .slider-knob {
-    border: 2px solid #171B17 !important;
-    box-shadow: 0 2.5px 0 #171B17, 0 4px 8px rgba(0, 0, 0, 0.15) !important;
-  }
-  .bottom-dock {
-    background: #232823 !important;
-    border: 2px solid #141714 !important;
-    box-shadow: 0 5px 0 #0D0F0D, 0 16px 34px rgba(15, 20, 15, 0.28) !important;
-  }
-  .dock-btn {
-    background: #333A33 !important;
-    color: #E7EBE3 !important;
-    border: 1.5px solid #485148 !important;
-    box-shadow: 0 3px 0 #161916 !important;
-  }
-  .dock-btn.activo {
+  .day-pill-top {
     background: #B7F046 !important;
     color: #171B17 !important;
-    border: 1.5px solid #171B17 !important;
-    box-shadow: 0 3px 0 #7EB020 !important;
+  }
+  .ico-circle {
+    border: none !important;
+    box-shadow:
+      0 5px 12px rgba(38, 42, 34, 0.10),
+      0 2px 0 rgba(0, 0, 0, 0.06),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.8) !important;
+  }
+  .ico {
+    stroke-width: 2.2 !important;
+  }
+  .timer-bar {
+    background: linear-gradient(180deg, #2D312D 0%, #212521 100%) !important;
+    border: none !important;
+    border-radius: 26px !important;
+    box-shadow:
+      0 14px 28px rgba(20, 24, 20, 0.24),
+      0 4px 0 #141714,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+  .btn-main {
+    background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow:
+      0 12px 24px rgba(20, 24, 20, 0.22),
+      0 4px 0 #111311,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.14) !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+  }
+  .btn-main:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 5px 12px rgba(20, 24, 20, 0.18), 0 2px 0 #111311 !important;
+  }
+  .lime-action-btn, .t-chip, .f-tab, .mode-opt, .ing-chip, .ab-btn {
+    border: none !important;
+    box-shadow:
+      0 5px 12px rgba(38, 42, 34, 0.10),
+      0 2.5px 0 rgba(0, 0, 0, 0.08),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.85) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  }
+  .lime-action-btn {
+    background: #F8F7F2 !important;
+    color: #171B17 !important;
+  }
+  .f-tab.activo, .mode-opt.activo, .ing-chip.activo {
+    background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 14px rgba(20, 24, 20, 0.20), 0 2px 0 #111311 !important;
+  }
+  .lime-action-btn:active, .t-chip:active, .f-tab:active, .mode-opt:active, .ing-chip:active {
+    transform: translateY(1.5px) !important;
+  }
+  .pill-row, .pill-row.white {
+    background: linear-gradient(180deg, #F6F5EF 0%, #EEEDE5 100%) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow:
+      0 6px 14px rgba(38, 42, 34, 0.08),
+      0 2.5px 0 #D5D6CC,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .cal-day {
+    background: #F2F1EA !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow:
+      0 3px 6px rgba(38, 42, 34, 0.08),
+      0 2px 0 #D5D6CC,
+      inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  }
+  .cal-day.trained-casa {
+    background: linear-gradient(180deg, #C1F555 0%, #B0E93D 100%) !important;
+    box-shadow: 0 4px 10px rgba(130, 179, 34, 0.26), 0 2.5px 0 #89BC28 !important;
+  }
+  .cal-day.trained-gym {
+    background: linear-gradient(180deg, #7E6BF2 0%, #6853E3 100%) !important;
+    box-shadow: 0 4px 10px rgba(109, 90, 230, 0.28), 0 2.5px 0 #4D3BBF !important;
+  }
+  .slider-track {
+    background: #E2E3DA !important;
+    box-shadow: inset 0 2px 5px rgba(38, 42, 34, 0.14) !important;
+  }
+  .slider-knob {
+    border: 3px solid #FAF9F5 !important;
+    box-shadow: 0 4px 10px rgba(38, 42, 34, 0.22) !important;
+  }
+  .bottom-dock {
+    background: linear-gradient(180deg, #2D312D 0%, #202320 100%) !important;
+    border: none !important;
+    padding: 7px !important;
+    gap: 8px !important;
+    box-shadow:
+      0 18px 36px rgba(20, 24, 20, 0.28),
+      0 4px 0 #121412,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+  .dock-btn {
+    background: #363B36 !important;
+    color: #EAEAE3 !important;
+    border: none !important;
+    box-shadow:
+      0 4px 8px rgba(0, 0, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+  .dock-btn.activo {
+    background: linear-gradient(180deg, #C3F658 0%, #B0E93D 100%) !important;
+    color: #171B17 !important;
+    border: none !important;
+    box-shadow:
+      0 8px 18px rgba(183, 240, 70, 0.42),
+      0 3px 0 #84B824,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.65) !important;
     transform: translateY(-2px) scale(1.06) !important;
   }
   .paper-thumb {
-    width: 58px;
-    height: 58px;
-    border-radius: 14px;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
     object-fit: cover;
     flex-shrink: 0;
-    border: 1.5px solid #CFD5C8;
-    box-shadow: 0 3.5px 0 #C0C7B8, 0 6px 12px rgba(23, 27, 23, 0.10);
+    border: none;
+    box-shadow:
+      0 6px 14px rgba(38, 42, 34, 0.12),
+      0 2.5px 0 #D5D6CC;
     background: #F8F9F5;
   }
   .paper-thumb-sm {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
     object-fit: cover;
     flex-shrink: 0;
-    border: 1.5px solid #CFD5C8;
-    box-shadow: 0 3px 0 #C0C7B8, 0 5px 10px rgba(23, 27, 23, 0.09);
+    border: none;
+    box-shadow:
+      0 5px 12px rgba(38, 42, 34, 0.11),
+      0 2px 0 #D5D6CC;
     background: #F8F9F5;
   }
   .meal-top-left {
@@ -3754,36 +3818,48 @@ function borrarPeso(i) {
 function renderPurpleGauge(pctTotal) {
   const svg = document.getElementById("purpleGaugeSvg");
   if (!svg) return;
-  const numBars = 24;
-  const activeBars = Math.round((pctTotal / 100) * numBars);
-  const cx = 130, cy = 122, r = 92;
-  let barsHtml = "";
+  const numSegs = 8;
+  const activeSegs = Math.round((pctTotal / 100) * numSegs);
+  const cx = 130, cy = 128, rOut = 104, rIn = 64;
+  const gapDeg = 4;
+  const segSpan = (180 - gapDeg * (numSegs - 1)) / numSegs;
 
-  for (let i = 0; i < numBars; i++) {
-    const angleDeg = -180 + (i / (numBars - 1)) * 180;
-    const angleRad = (angleDeg * Math.PI) / 180;
-    const x = cx + r * Math.cos(angleRad);
-    const y = cy + r * Math.sin(angleRad);
-    const rot = angleDeg + 90;
-    const fill = i < activeBars ? "#6D5AE6" : "#E2DDFB";
-    barsHtml += '<rect x="' + (x - 4).toFixed(1) + '" y="' + (y - 12).toFixed(1) + '" width="8" height="24" rx="4" fill="' + fill + '" transform="rotate(' + rot.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
-  }
+  const defs =
+    '<defs>' +
+      '<filter id="paperGaugeShadow" x="-20%" y="-20%" width="140%" height="140%">' +
+        '<feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#262A22" flood-opacity="0.20"/>' +
+      '</filter>' +
+    '</defs>';
 
-  // Inner dotted arc
-  let dotsHtml = "";
-  for (let i = 0; i < 19; i++) {
-    const angleDeg = -180 + (i / 18) * 180;
-    const angleRad = (angleDeg * Math.PI) / 180;
-    const x = cx + (r - 24) * Math.cos(angleRad);
-    const y = cy + (r - 24) * Math.sin(angleRad);
-    dotsHtml += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2" fill="#C7BFF8"/>';
+  let segsHtml = "";
+  for (let i = 0; i < numSegs; i++) {
+    const startDeg = -180 + i * (segSpan + gapDeg);
+    const endDeg = startDeg + segSpan;
+    const a1 = (startDeg * Math.PI) / 180;
+    const a2 = (endDeg * Math.PI) / 180;
+    const x1 = cx + rOut * Math.cos(a1), y1 = cy + rOut * Math.sin(a1);
+    const x2 = cx + rOut * Math.cos(a2), y2 = cy + rOut * Math.sin(a2);
+    const x3 = cx + rIn * Math.cos(a2), y3 = cy + rIn * Math.sin(a2);
+    const x4 = cx + rIn * Math.cos(a1), y4 = cy + rIn * Math.sin(a1);
+    const isActive = i < activeSegs;
+    const activeColor = i % 2 === 0 ? "#B7F046" : "#7E6BF2";
+    const idleColor = i % 2 === 0 ? "#E7ECD8" : "#E5E2F5";
+    const fill = isActive ? activeColor : idleColor;
+    const d = [
+      "M", x1.toFixed(1), y1.toFixed(1),
+      "A", rOut, rOut, 0, 0, 1, x2.toFixed(1), y2.toFixed(1),
+      "L", x3.toFixed(1), y3.toFixed(1),
+      "A", rIn, rIn, 0, 0, 0, x4.toFixed(1), y4.toFixed(1),
+      "Z"
+    ].join(" ");
+    segsHtml += '<path d="' + d + '" fill="' + fill + '" filter="url(#paperGaugeShadow)"/>';
   }
 
   const textHtml =
-    '<text x="' + cx + '" y="' + (cy - 16) + '" text-anchor="middle" font-size="28" font-weight="800" fill="#171B17">' + pctTotal + '%</text>' +
-    '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#6E766E">Del plan de 90 días</text>';
+    '<text x="' + cx + '" y="' + (cy - 18) + '" text-anchor="middle" font-size="28" font-weight="800" fill="#171B17">' + pctTotal + '%</text>' +
+    '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#6E766E">Del plan de 90 días</text>';
 
-  svg.innerHTML = barsHtml + dotsHtml + textHtml;
+  svg.innerHTML = defs + segsHtml + textHtml;
 }
 
 function pintarCalendario28Dias() {
