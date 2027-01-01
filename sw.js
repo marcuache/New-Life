@@ -1,4 +1,4 @@
-const CACHE_NAME = "new-life-90-v17";
+const CACHE_NAME = "new-life-90-v19";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,16 @@ const ASSETS = [
   "./assets/paper-comida.jpg",
   "./assets/paper-cena.jpg",
   "./assets/paper-cafe.jpg",
-  "./assets/paper-gym.jpg"
+  "./assets/paper-gym.jpg",
+  "./assets/paper-salud.jpg",
+  "./assets/paper-huevos.jpg",
+  "./assets/paper-hotcakes.jpg",
+  "./assets/paper-molletes.jpg",
+  "./assets/paper-tacos.jpg",
+  "./assets/paper-picadillo.jpg",
+  "./assets/paper-caldo.jpg",
+  "./assets/paper-atun.jpg",
+  "./assets/paper-matcha.jpg"
 ];
 
 self.addEventListener("install", event => {

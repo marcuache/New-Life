@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="color-scheme: light only; forced-color-adjust: none;">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#EAEAE3">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="New Life">
@@ -1625,6 +1626,7 @@
   }
   .btn-main {
     background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    color: #FFFFFF !important;
     border: none !important;
     border-radius: 22px !important;
     box-shadow:
@@ -1749,6 +1751,220 @@
     gap: 12px;
     min-width: 0;
     flex: 1;
+  }
+
+  /* ===== COMPLETE PAPERCRAFT COVERAGE (ALL 4 TABS & MODALS) ===== */
+  .seg-btn {
+    background: linear-gradient(180deg, #FAF9F5 0%, #F1F0E8 100%) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow:
+      0 6px 14px rgba(38, 42, 34, 0.08),
+      0 2.5px 0 #D5D6CC,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .seg-btn.activo {
+    background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    box-shadow:
+      0 8px 18px rgba(20, 24, 20, 0.22),
+      0 3px 0 #111311,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+  .seg-btn:active {
+    transform: translateY(1.5px) !important;
+  }
+  .day-tab {
+    background: linear-gradient(180deg, #FAF9F5 0%, #F1F0E8 100%) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow:
+      0 6px 14px rgba(38, 42, 34, 0.08),
+      0 2.5px 0 #D5D6CC,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .day-tab.activo {
+    background: linear-gradient(180deg, #C3F658 0%, #B0E93D 100%) !important;
+    box-shadow:
+      0 8px 18px rgba(130, 179, 34, 0.30),
+      0 3px 0 #89BC28,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.7) !important;
+  }
+  .day-tab:active {
+    transform: translateY(1.5px) !important;
+  }
+  .mode-pill-switch {
+    background: #EAEAE1 !important;
+    border: none !important;
+    padding: 5px !important;
+    gap: 6px !important;
+    box-shadow:
+      inset 0 2px 5px rgba(38, 42, 34, 0.10),
+      0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  }
+  .mode-opt {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .lime-progress-track {
+    background: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: inset 0 2px 4px rgba(38, 42, 34, 0.14) !important;
+  }
+  .r-pill {
+    background: linear-gradient(180deg, #FAF9F5 0%, #F0EFE7 100%) !important;
+    border: none !important;
+    box-shadow:
+      0 4px 10px rgba(38, 42, 34, 0.10),
+      0 2px 0 rgba(38, 42, 34, 0.10),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .r-pill.done {
+    background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    color: var(--lime) !important;
+    box-shadow: 0 4px 10px rgba(20, 24, 20, 0.22), 0 2px 0 #111311 !important;
+  }
+  .ej-item {
+    border-bottom: 1px dashed #D8D9D0 !important;
+  }
+  .ej-check, .pill-status-dot {
+    border: none !important;
+    background: #F4F3EC !important;
+    box-shadow:
+      inset 0 2px 4px rgba(38, 42, 34, 0.14),
+      0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .ej-item.hecho .ej-check {
+    background: linear-gradient(180deg, #C3F658 0%, #B0E93D 100%) !important;
+    color: #171B17 !important;
+    box-shadow: 0 4px 10px rgba(130, 179, 34, 0.28), 0 2px 0 #89BC28 !important;
+  }
+  .pill-row.done .pill-status-dot {
+    background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    color: var(--lime) !important;
+    box-shadow: 0 4px 8px rgba(20, 24, 20, 0.2) !important;
+  }
+  .ab-switch {
+    background: #EAEAE1 !important;
+    border: none !important;
+    padding: 3px !important;
+    gap: 3px !important;
+    box-shadow: inset 0 1.5px 4px rgba(38, 42, 34, 0.10) !important;
+  }
+  .ab-btn {
+    box-shadow: none !important;
+  }
+  .ab-btn.activo {
+    background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 8px rgba(20, 24, 20, 0.2), 0 1.5px 0 #111311 !important;
+  }
+  .ej-media-row {
+    background: linear-gradient(180deg, #F6F5EF 0%, #EEEDE5 100%) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    padding: 8px 10px !important;
+    box-shadow:
+      0 6px 14px rgba(38, 42, 34, 0.08),
+      0 2.5px 0 #D5D6CC,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .ej-anim-thumb {
+    border: none !important;
+    border-radius: 14px !important;
+    background: #FFFFFF !important;
+    box-shadow:
+      inset 0 1.5px 4px rgba(38, 42, 34, 0.08),
+      0 2px 6px rgba(38, 42, 34, 0.06) !important;
+  }
+  .kg-pill {
+    background: #EAEAE1 !important;
+    border: none !important;
+    box-shadow: inset 0 2px 4px rgba(38, 42, 34, 0.10) !important;
+  }
+  .kg-step-btn {
+    background: linear-gradient(180deg, #FAF9F5 0%, #EFEFE7 100%) !important;
+    border: none !important;
+    box-shadow: 0 3px 6px rgba(38, 42, 34, 0.12), 0 1.5px 0 #D2D3C9 !important;
+  }
+  .muscle-pill, .ref-badge, .m-badge, .g-mini-pill {
+    border: none !important;
+    box-shadow:
+      0 3px 8px rgba(38, 42, 34, 0.08),
+      0 1.5px 0 rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+  }
+  .g-mini-pill {
+    background: linear-gradient(180deg, #F8F7F2 0%, #EFEFE7 100%) !important;
+  }
+  .inp-field, .sel-field {
+    min-width: 0;
+    padding: 11px 11px !important;
+    font-size: 13.5px !important;
+    background: #ECECE4 !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow:
+      inset 0 2px 5px rgba(38, 42, 34, 0.10),
+      0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .inp-field:focus, .sel-field:focus {
+    background: #FAF9F5 !important;
+    box-shadow:
+      0 0 0 2px var(--lime),
+      0 6px 14px rgba(38, 42, 34, 0.08) !important;
+  }
+  .ej-modal-sheet {
+    background: linear-gradient(180deg, #FAF9F5 0%, #F2F1EA 100%) !important;
+    border: none !important;
+    border-radius: 30px !important;
+    box-shadow:
+      0 24px 60px rgba(20, 24, 20, 0.28),
+      0 4px 0 #D5D6CC,
+      inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
+  }
+  .ej-modal-stage {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F5EE 100%) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: inset 0 2px 6px rgba(38, 42, 34, 0.08) !important;
+  }
+  .ej-modal-tips {
+    background: #ECECE4 !important;
+    border-radius: 18px !important;
+    box-shadow: inset 0 2px 4px rgba(38, 42, 34, 0.08) !important;
+  }
+  .ej-modal-close, .ej-speed-btn, .btn-scroll-top {
+    background: linear-gradient(180deg, #FAF9F5 0%, #EFEFE7 100%) !important;
+    border: none !important;
+    box-shadow:
+      0 6px 14px rgba(38, 42, 34, 0.14),
+      0 2.5px 0 #D2D3C9,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .ej-speed-btn.lento {
+    background: linear-gradient(180deg, #2D312D 0%, #1E221E 100%) !important;
+    color: var(--lime) !important;
+    box-shadow: 0 4px 10px rgba(20, 24, 20, 0.22), 0 2px 0 #111311 !important;
+  }
+
+  /* ===== FORCE LIGHT MODE AGAINST ANDROID/CHROME FORCE DARK ===== */
+  @media (prefers-color-scheme: dark) {
+    :root, html, body {
+      color-scheme: light only !important;
+      forced-color-adjust: none !important;
+      background-color: #EAEAE3 !important;
+      color: #171B17 !important;
+      --bg: #EAEDE7;
+      --bg-soft: #F3F5F1;
+      --card: #FFFFFF;
+      --ink: #171B17;
+      --ink-muted: #6E766E;
+      --ink-light: #9BA39B;
+      --line: #E4E8E1;
+      --lime: #B7F046;
+      --lime-dark: #223008;
+      --purple: #6D5AE6;
+      --purple-soft: #ECE9FD;
+    }
   }
 </style>
 </head>
@@ -2068,8 +2284,15 @@
     </div>
 
     <div class="card">
-      <h2>Indicadores de laboratorio</h2>
-      <div class="sub">Comparativa entre estudio inicial (03/11/2026) y control de 90 días</div>
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="assets/paper-salud.jpg" alt="Salud" class="paper-thumb-sm" loading="lazy">
+          <div>
+            <h2>Indicadores de laboratorio</h2>
+            <div class="sub" style="margin-bottom:0">Comparativa entre estudio inicial (03/11/2026) y control de 90 días</div>
+          </div>
+        </div>
+      </div>
       <div class="list-stack" id="listaLabs"></div>
 
       <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);">
@@ -3513,6 +3736,28 @@ function pintarHabitos() {
 }
 
 /* Nutrition & Shopping Section */
+function obtenerImagenPlatillo(nombre, cat) {
+  const txt = (nombre || "").toLowerCase();
+  if (/huevos|omelette/.test(txt)) return "assets/paper-huevos.jpg";
+  if (/hot cakes/.test(txt)) return "assets/paper-hotcakes.jpg";
+  if (/molletes|sincronizadas/.test(txt)) return "assets/paper-molletes.jpg";
+  if (/matcha/.test(txt)) return "assets/paper-matcha.jpg";
+  if (/café|cafe|latte/.test(txt)) return "assets/paper-cafe.jpg";
+  if (/pepino|rollitos/.test(txt)) return "assets/paper-matcha.jpg";
+  if (/yogur/.test(txt) && cat === "Colaciones") return "assets/paper-desayuno.jpg";
+  if (/atún|atun/.test(txt)) return "assets/paper-atun.jpg";
+  if (/caldo|sopa/.test(txt)) return "assets/paper-caldo.jpg";
+  if (/picadillo|albóndigas|albondigas|calabacitas/.test(txt)) return "assets/paper-picadillo.jpg";
+  if (/tacos|fajitas|alambre|quesadillas|tinga|burrito/.test(txt)) return "assets/paper-tacos.jpg";
+  if (/salteado|pimientos|lentejas|milanesa/.test(txt)) return "assets/paper-comida.jpg";
+  const fallback = {
+    Desayunos: "assets/paper-desayuno.jpg",
+    Comidas: "assets/paper-comida.jpg",
+    Cenas: "assets/paper-cena.jpg",
+    Colaciones: "assets/paper-cafe.jpg"
+  };
+  return fallback[cat] || "assets/paper-comida.jpg";
+}
 const INGREDIENTES_ARMAR = [
   { id: "pollo", label: "Pollo", keys: ["pollo", "pechuga"] },
   { id: "molida", label: "Carne molida", keys: ["carne molida", "picadillo", "res magra"] },
@@ -3606,16 +3851,20 @@ function pintarNutricion() {
       const cardR = document.createElement("div");
       cardR.className = "meal-card";
       const esExacta = item.hits.length >= Math.min(activos.length, 3);
+      const thumbArmar = obtenerImagenPlatillo(r.n, item.cat);
       cardR.innerHTML =
         '<div class="meal-top">' +
-          '<div>' +
-            '<div class="meal-tags">' +
-              '<span class="m-badge ' + (esExacta ? 'match-full' : 'match-part') + '">Coincide con ' + item.hits.map(h => h.label).join(", ") + '</span>' +
-              '<span class="m-badge macro">' + item.cat + '</span>' +
-              (r.shared ? '<span class="m-badge shared">Comida compartida</span>' : '') +
+          '<div class="meal-top-left">' +
+            '<img src="' + thumbArmar + '" alt="" class="paper-thumb" loading="lazy">' +
+            '<div style="min-width:0;">' +
+              '<div class="meal-tags">' +
+                '<span class="m-badge ' + (esExacta ? 'match-full' : 'match-part') + '">Coincide con ' + item.hits.map(h => h.label).join(", ") + '</span>' +
+                '<span class="m-badge macro">' + item.cat + '</span>' +
+                (r.shared ? '<span class="m-badge shared">Comida compartida</span>' : '') +
+              '</div>' +
+              '<div class="meal-title">' + r.n + '</div>' +
+              '<div class="meal-ing">' + r.ing + '</div>' +
             '</div>' +
-            '<div class="meal-title">' + r.n + '</div>' +
-            '<div class="meal-ing">' + r.ing + '</div>' +
           '</div>' +
           '<div class="circle-btn" style="width:32px;height:32px;flex-shrink:0;">' +
             '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
@@ -3698,16 +3947,9 @@ function pintarNutricion() {
     return;
   }
 
-  const PAPER_MEAL_IMG = {
-    Desayunos: "assets/paper-desayuno.jpg",
-    Comidas: "assets/paper-comida.jpg",
-    Cenas: "assets/paper-cena.jpg",
-    Colaciones: "assets/paper-cafe.jpg"
-  };
-  const mealThumb = PAPER_MEAL_IMG[catNutricionActiva] || "assets/paper-comida.jpg";
-
   const lista = RECETARIO[catNutricionActiva] || [];
   lista.forEach(r => {
+    const mealThumb = obtenerImagenPlatillo(r.n, catNutricionActiva);
     const card = document.createElement("div");
     card.className = "meal-card";
     card.innerHTML =
