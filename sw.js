@@ -1,4 +1,4 @@
-const CACHE_NAME = "new-life-90-v21";
+const CACHE_NAME = "new-life-90-v22";
 const ASSETS = [
   "./",
   "./index.html",
