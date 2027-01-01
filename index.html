@@ -529,6 +529,39 @@
     color: var(--ink);
     font-weight: 800;
   }
+  .alt-days-wrap {
+    margin-bottom: 12px;
+  }
+  .alt-days-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    margin: 0 0 6px 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .alt-days-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .day-tab.alt-tab .d-loc {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+  .day-tab.alt-tab.activo {
+    background: var(--blue-soft, #dbeafe);
+    border-color: var(--ink);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  }
+  .mode-pill-switch.solo-gym {
+    grid-template-columns: 1fr;
+  }
+  .mode-pill-switch.solo-gym .mode-opt[data-modo="casa"] {
+    display: none;
+  }
 
   .mode-pill-switch {
     display: grid;
@@ -2087,6 +2120,10 @@
     <!-- Selectors: Phase, Day, Mode -->
     <div class="segmented-row" id="selectorFases"></div>
     <div class="days-row" id="selectorDias"></div>
+    <div class="alt-days-wrap">
+      <div class="alt-days-label">¿Faltaste un día? · Plan Alternativo Solo Gym (sin chocar con el día siguiente)</div>
+      <div class="alt-days-row" id="selectorDiasAlt"></div>
+    </div>
     <div class="mode-pill-switch" id="selectorModo">
       <button class="mode-opt" data-modo="casa">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
@@ -2760,10 +2797,147 @@ const PLAN = {
         }
       ]
     }
+  },
+  miercoles: {
+    modoDefault: "gym",
+    gym: {
+      nombre: "Miércoles · Reposición Pierna y Core (Solo Gym)",
+      sub: "Si faltaste el martes: trabaja pierna, glúteo en polea baja y core sin fatigar el tren superior para el jueves.",
+      ejercicios: [
+        {
+          id: "x_g1", usaKg: true, defKg: "35",
+          opciones: [
+            { n: "1. Extensión de cuádriceps en multifuncional", d: "15 reps · Espalda bien pegada al respaldo, pausa 2s arriba en cada repetición", defKg: "35" },
+            { n: "1. Sentadilla Búlgara con mancuernas en banco", d: "10 a 12 reps por pierna · Pie trasero sobre el banco plano, baja vertical controlado", defKg: "14" }
+          ]
+        },
+        {
+          id: "x_g2", usaKg: true, defKg: "15",
+          opciones: [
+            { n: "2. Curl femoral de pie en polea baja (con pie)", d: "12 a 15 reps por pierna · Tobillo en polea baja, lleva el talón al glúteo sin mover la cadera", defKg: "15" },
+            { n: "2. Patada de glúteo en polea baja (con pie)", d: "15 reps por pierna · Extiende atrás apretando glúteo sin arquear la espalda baja", defKg: "15" }
+          ]
+        },
+        {
+          id: "x_g3", usaKg: true, defKg: "10",
+          opciones: [
+            { n: "3. Abducción de cadera en polea baja (con pie)", d: "15 reps por pierna · De lado a la torre, abre la pierna recta de forma controlada", defKg: "10" },
+            { n: "3. Desplante estático con mancuernas", d: "12 reps por pierna · Torso erguido, empuja fuerte con el talón delantero", defKg: "14" }
+          ]
+        },
+        {
+          id: "x_g4", usaKg: false, defKg: "0",
+          opciones: [
+            { n: "4. Elevación de rodillas en silla romana", d: "12 a 15 reps · Espalda baja pegada al respaldo, sube rodillas sin columpiarte", defKg: "0" },
+            { n: "4. Pallof press en polea media", d: "12 reps por lado · De lado a la torre, extiende brazos resistiendo el giro", defKg: "15" }
+          ]
+        },
+        {
+          id: "x_g5", usaKg: false, defKg: "",
+          opciones: [
+            { n: "5. Cierre: Bicicleta spinning ritmo continuo (1 sola vez)", d: "12 min totales al terminar las vueltas · Cadencia firme y espalda recta", defKg: "" },
+            { n: "5. Cierre: Escaladora de pistones + Bicicleta", d: "4 min en escaladora de pistones + 6 min en bicicleta spinning", defKg: "" }
+          ]
+        }
+      ]
+    }
+  },
+  viernes: {
+    modoDefault: "gym",
+    gym: {
+      nombre: "Viernes · Reposición Pecho y Espalda Moderado (Solo Gym)",
+      sub: "Si faltaste el jueves: estimula pecho, espalda y postura sin aislar brazos para llegar listo al sábado y domingo.",
+      ejercicios: [
+        {
+          id: "v_g1", usaKg: true, defKg: "35",
+          opciones: [
+            { n: "1. Press de pecho sentado en multifuncional", d: "12 reps · Peso moderado (sin llegar al fallo), baja en 3s cuidando hombros", defKg: "35" },
+            { n: "1. Cruce unilateral de pecho en polea media", d: "12 reps por lado · En la torre ajustable, cruza controlado frente al pecho", defKg: "15" }
+          ]
+        },
+        {
+          id: "v_g2", usaKg: true, defKg: "35",
+          opciones: [
+            { n: "2. Jalón al pecho en polea alta (agarre medio)", d: "12 reps · Saca el pecho y jala hacia la clavícula con control", defKg: "35" },
+            { n: "2. Pull-over de espalda en polea alta con cuerda", d: "12 a 15 reps · Brazos semirrígidos desde arriba hasta los muslos", defKg: "25" }
+          ]
+        },
+        {
+          id: "v_g3", usaKg: true, defKg: "25",
+          opciones: [
+            { n: "3. Mariposa / Pec Deck en multifuncional", d: "12 a 15 reps · Cierra al frente con pausa de 2s y espalda apoyada", defKg: "25" },
+            { n: "3. Press de pecho en polea media de pie", d: "12 a 15 reps · Un pie adelante para dar estabilidad a la columna", defKg: "25" }
+          ]
+        },
+        {
+          id: "v_g4", usaKg: true, defKg: "20",
+          opciones: [
+            { n: "4. Face Pull con cuerda en polea alta", d: "15 reps · Jala hacia la frente abriendo codos (protege hombros para el fin de semana)", defKg: "20" },
+            { n: "4. Crunch abdominal en polea alta con cuerda", d: "15 reps · Contrae el abdomen sin jalar con los brazos", defKg: "25" }
+          ]
+        },
+        {
+          id: "v_g5", usaKg: false, defKg: "",
+          opciones: [
+            { n: "5. Cierre: Escaladora de pistones + Bicicleta (1 sola vez)", d: "5 min en escaladora + 6 min en bicicleta spinning a ritmo constante", defKg: "" },
+            { n: "5. Cierre: Bicicleta spinning ritmo continuo", d: "10 min totales a cadencia constante con manubrio alto", defKg: "" }
+          ]
+        }
+      ]
+    }
+  },
+  lunes: {
+    modoDefault: "gym",
+    gym: {
+      nombre: "Lunes · Reposición Tren Superior y Cardio (Solo Gym)",
+      sub: "Si faltaste el sábado y entrenaste domingo: trabaja pecho, espalda y core dejando las piernas frescas para el martes.",
+      ejercicios: [
+        {
+          id: "l_g1", usaKg: true, defKg: "25",
+          opciones: [
+            { n: "1. Press de pecho en polea media de pie", d: "12 a 15 reps · Un pie adelante, empuja al frente sin cargar piernas ni espalda baja", defKg: "25" },
+            { n: "1. Press de pecho sentado en multifuncional", d: "12 reps · Espalda pegada al respaldo, empuja y regresa en 3s", defKg: "40" }
+          ]
+        },
+        {
+          id: "l_g2", usaKg: true, defKg: "35",
+          opciones: [
+            { n: "2. Remo sentado en polea baja (jalando hacia ti)", d: "12 a 15 reps · Torso firme, jala hacia el abdomen apretando escápulas 2s", defKg: "35" },
+            { n: "2. Jalón al pecho en polea alta (Lat Pulldown)", d: "12 reps · Barra larga hacia la clavícula sacando el pecho", defKg: "40" }
+          ]
+        },
+        {
+          id: "l_g3", usaKg: true, defKg: "30",
+          opciones: [
+            { n: "3. Mariposa / Pec Deck en multifuncional", d: "12 a 15 reps · Cierra los brazos al frente sosteniendo 2s la contracción", defKg: "30" },
+            { n: "3. Face Pull con cuerda en polea alta", d: "15 reps · Jala la cuerda hacia la frente abriendo codos (hombro posterior)", defKg: "20" }
+          ]
+        },
+        {
+          id: "l_g4", usaKg: true, defKg: "15",
+          opciones: [
+            { n: "4. Pallof press en polea media", d: "12 reps por lado · De lado a la torre, extiende brazos resistiendo el giro", defKg: "15" },
+            { n: "4. Crunch abdominal en polea alta con cuerda", d: "15 reps · Contrae el abdomen sin despegar ni arquear lumbares", defKg: "25" }
+          ]
+        },
+        {
+          id: "l_g5", usaKg: false, defKg: "",
+          opciones: [
+            { n: "5. Cierre: Bicicleta spinning suave (1 sola vez)", d: "12 min totales a cadencia ligera para oxidar grasas sin fatigar piernas para el martes", defKg: "" },
+            { n: "5. Cierre: Escaladora de pistones suave", d: "8 min totales a ritmo cómodo manteniendo postura erguida", defKg: "" }
+          ]
+        }
+      ]
+    }
   }
 };
 
 const ORDEN_DIAS = ["martes", "jueves", "sabado", "domingo"];
+const ORDEN_DIAS_ALT = [
+  { key: "miercoles", tag: "Mié", desc: "Falté Mar" },
+  { key: "viernes", tag: "Vie", desc: "Falté Jue" },
+  { key: "lunes", tag: "Lun", desc: "Falté Sáb" }
+];
 const ETIQUETAS = { lunes: "Lun", martes: "Mar", miercoles: "Mié", jueves: "Jue", viernes: "Vie", sabado: "Sáb", domingo: "Dom" };
 function diaKeyDeFechaISO(iso) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -3224,6 +3398,8 @@ function diaSugerido() {
 }
 
 function modoActual() {
+  if (!PLAN[diaActivo]) return "gym";
+  if (!PLAN[diaActivo].casa) return "gym";
   if (!estado.modosPorDia) estado.modosPorDia = { martes: "casa", jueves: "casa", sabado: "gym", domingo: "gym" };
   return estado.modosPorDia[diaActivo] || PLAN[diaActivo].modoDefault;
 }
@@ -3342,6 +3518,32 @@ function pintarSelectorDias() {
       estado.sesionEnCurso = null;
       guardarDatos();
       pintarSelectorDias();
+      pintarSelectorDiasAlt();
+      pintarSelectorModo();
+      pintarEjercicios();
+    };
+    cont.appendChild(b);
+  });
+  pintarSelectorDiasAlt();
+}
+
+function pintarSelectorDiasAlt() {
+  const cont = document.getElementById("selectorDiasAlt");
+  if (!cont) return;
+  cont.innerHTML = "";
+  ORDEN_DIAS_ALT.forEach(item => {
+    const b = document.createElement("button");
+    b.className = "day-tab alt-tab" + (item.key === diaActivo ? " activo" : "");
+    b.innerHTML =
+      '<div class="d-name">' + item.tag + ' · Gym</div>' +
+      '<span class="d-loc">' + item.desc + '</span>';
+    b.onclick = () => {
+      diaActivo = item.key;
+      sesionActual = {};
+      vueltasCompletadas = 0;
+      estado.sesionEnCurso = null;
+      guardarDatos();
+      pintarSelectorDias();
       pintarSelectorModo();
       pintarEjercicios();
     };
@@ -3351,9 +3553,13 @@ function pintarSelectorDias() {
 
 function pintarSelectorModo() {
   const m = modoActual();
+  const soloGym = !(PLAN[diaActivo] && PLAN[diaActivo].casa);
+  const sw = document.getElementById("selectorModo");
+  if (sw) sw.classList.toggle("solo-gym", soloGym);
   document.querySelectorAll("#selectorModo .mode-opt").forEach(btn => {
     btn.classList.toggle("activo", btn.dataset.modo === m);
     btn.onclick = () => {
+      if (soloGym && btn.dataset.modo !== "gym") return;
       estado.modosPorDia[diaActivo] = btn.dataset.modo;
       sesionActual = {};
       vueltasCompletadas = 0;
@@ -3368,7 +3574,7 @@ function pintarSelectorModo() {
 
 function planDelDiaActivo() {
   const m = modoActual();
-  return PLAN[diaActivo][m];
+  return PLAN[diaActivo][m] || PLAN[diaActivo].gym;
 }
 
 function pintarVueltasCircuito() {
@@ -5433,6 +5639,39 @@ const EJ_ANIM_INFO = {
   j_g1_v1: { type: "cable_press", musculo: "Pectoral Mayor", secundarios: "Tríceps · Core estabilizador", tips: ["Coloca la polea a la altura del pecho, un pie adelante y otro atrás.", "Empuja los manerales al frente sin adelantar los hombros.", "Regresa controlado resistiendo la tensión del cable."] },
   j_g2_v0: { type: "lat_pulldown", musculo: "Dorsal Ancho (Espalda)", secundarios: "Bíceps · Redondo mayor", tips: ["Saca el pecho y jala la barra hacia la parte alta/clavícula.", "Lleva los codos hacia abajo y atrás sin columpiarte.", "Sube controlado estirando la espalda arriba."] },
   j_g2_v1: { type: "seated_cable_row", musculo: "Espalda Media (Dorsales)", secundarios: "Romboides · Bíceps · Trapecio medio", tips: ["Siéntate con pies firmes en el soporte y rodillas ligeramente flexionadas.", "Espalda recta y pecho abierto: jala el agarre directo hacia tu abdomen.", "Aprieta las escápulas 2 segundos atrás sin inclinarte demasiado hacia atrás."] },
+
+  x_g1_v0: { type: "leg_ext", musculo: "Cuádriceps", secundarios: "Recto femoral · Vasto", tips: ["Pega bien la espalda al respaldo de la máquina.", "Extiende las rodillas por completo y sostén 2 segundos arriba.", "Baja controlado sin soltar el peso de golpe."] },
+  x_g1_v1: { type: "bulgarian", musculo: "Glúteo y Cuádriceps", secundarios: "Core · Estabilizadores", tips: ["Apoya el pie trasero sobre el banco plano.", "Baja vertical controlando el equilibrio.", "Empuja fuerte con la pierna delantera."] },
+  x_g2_v0: { type: "leg_curl", musculo: "Isquiotibiales (Femoral)", secundarios: "Glúteo · Pantorrilla", tips: ["Engancha el tobillo en la polea baja frente a la torre.", "Flexiona la rodilla llevando el talón hacia el glúteo.", "Mantén el muslo fijo sin mover la cadera."] },
+  x_g2_v1: { type: "glute_kickback", musculo: "Glúteo Mayor", secundarios: "Isquiotibiales · Core", tips: ["Engancha el accesorio de pie en la polea baja.", "Extiende la pierna hacia atrás sin arquear la cintura.", "Aprieta el glúteo 1 segundo al final del recorrido."] },
+  x_g3_v0: { type: "hip_abduction", musculo: "Glúteo Medio", secundarios: "Glúteo Menor · Cadera", tips: ["Colócate de lado a la torre de polea baja.", "Abre la pierna recta hacia un lado sin inclinar el torso.", "Regresa despacio resistiendo el cable."] },
+  x_g3_v1: { type: "lunge", musculo: "Cuádriceps y Glúteo", secundarios: "Isquiotibiales · Core", tips: ["Mantén el torso firme frente al espejo.", "Baja en vertical hasta casi tocar el piso con la rodilla trasera.", "Sube con fuerza desde el talón delantero."] },
+  x_g4_v0: { type: "roman_chair", musculo: "Abdomen Inferior", secundarios: "Flexores de cadera", tips: ["Apoya antebrazos y pega la espalda baja al respaldo.", "Sube las rodillas hacia el pecho sin columpiarte.", "Baja lento controlando el descenso."] },
+  x_g4_v1: { type: "pallof", musculo: "Core Antirrotación", secundarios: "Oblicuos · Transverso", tips: ["Colócate de lado a la polea media a la altura del pecho.", "Extiende los brazos al frente evitando que el cable te gire.", "Mantén abdomen y glúteos bien firmes."] },
+  x_g5_v0: { type: "spin_bike", musculo: "Cardio y Piernas", secundarios: "Cuádriceps · Glúteo", tips: ["Ajusta el asiento a la altura de tu cadera y manubrio alto.", "Mantén cadencia constante y respiración fluida.", "Realízalo una sola vez al finalizar las vueltas de fuerza."] },
+  x_g5_v1: { type: "stepper", musculo: "Cardio y Glúteo", secundarios: "Cuádriceps · Pantorrillas", tips: ["4 min continuos en escaladora de pistones sin recargarte.", "Pasa directo a 6 min de bicicleta spinning.", "Mantén postura erguida todo el tiempo."] },
+
+  v_g1_v0: { type: "machine_chest_press", musculo: "Pectoral Mayor", secundarios: "Tríceps · Deltoides anterior", tips: ["Usa peso moderado para no sobrecargar antes del sábado.", "Empuja al frente sin despegar los hombros del respaldo.", "Regresa lento contando 3 segundos."] },
+  v_g1_v1: { type: "cable_crossover", musculo: "Pectoral Mayor", secundarios: "Deltoides anterior · Core", tips: ["Coloca la polea a altura media.", "Cruza el brazo frente al pecho controlando el retorno.", "Mantén el torso estable sin girar la cintura."] },
+  v_g2_v0: { type: "lat_pulldown", musculo: "Dorsal Ancho (Espalda)", secundarios: "Bíceps · Redondo mayor", tips: ["Saca el pecho y jala la barra hacia la clavícula.", "Lleva los codos hacia abajo y atrás sin columpiarte.", "Deja 2 repeticiones en reserva para llegar fresco al sábado."] },
+  v_g2_v1: { type: "lat_pulldown", musculo: "Dorsales y Serrato", secundarios: "Tríceps largo · Core", tips: ["Usa cuerda en polea alta con brazos semirrígidos.", "Lleva la cuerda desde arriba hasta los muslos.", "Mantén la espalda neutra sin encorvarte."] },
+  v_g3_v0: { type: "pec_deck", musculo: "Pectoral Mayor", secundarios: "Deltoides anterior", tips: ["Cierra los brazos al frente apretando el pecho 2 segundos.", "Mantén la espalda bien apoyada en el respaldo.", "Controla la apertura sin estirar de más el hombro."] },
+  v_g3_v1: { type: "cable_press", musculo: "Pectoral Mayor", secundarios: "Tríceps · Core estabilizador", tips: ["Polea a altura del pecho, un pie adelante y otro atrás.", "Empuja los manerales al frente sin adelantar los hombros.", "Regresa controlado resistiendo la tensión."] },
+  v_g4_v0: { type: "face_pull", musculo: "Hombro Posterior", secundarios: "Trapecio medio · Manguito rotador", tips: ["Jala la cuerda hacia tu frente abriendo los codos.", "Excelente para salud postural y hombros antes del fin de semana.", "Haz una pausa de 1 segundo atrás."] },
+  v_g4_v1: { type: "cable_crunch", musculo: "Abdomen Superior", secundarios: "Core completo", tips: ["Contrae el abdomen enrollando ligeramente el torso.", "No jales con los brazos, solo sostén la cuerda junto a la cabeza.", "Controla la subida sin soltar la tensión."] },
+  v_g5_v0: { type: "stepper", musculo: "Cardio y Piernas", secundarios: "Glúteo · Cuádriceps", tips: ["5 min en escaladora de pistones a ritmo constante.", "Pasa directo a 6 min en bicicleta spinning.", "Mantén postura erguida todo el tiempo."] },
+  v_g5_v1: { type: "spin_bike", musculo: "Cardio Metabólico", secundarios: "Cuádriceps · Glúteo", tips: ["10 min totales a cadencia constante con manubrio alto.", "Respiración nasal/bucal fluida sin forzar la espalda.", "Realízalo una sola vez al terminar el circuito."] },
+
+  l_g1_v0: { type: "cable_press", musculo: "Pectoral Mayor", secundarios: "Tríceps · Core estabilizador", tips: ["Un pie adelante para dar soporte a la columna.", "Empuja al frente sin adelantar los hombros.", "Deja las piernas descansando para la sesión del martes."] },
+  l_g1_v1: { type: "machine_chest_press", musculo: "Pectoral Mayor", secundarios: "Tríceps · Deltoides anterior", tips: ["Espalda bien apoyada en el respaldo de la multifuncional.", "Empuja controlado y regresa en 3 segundos.", "Evita despegar la cadera del asiento."] },
+  l_g2_v0: { type: "seated_cable_row", musculo: "Espalda Media (Dorsales)", secundarios: "Romboides · Bíceps", tips: ["Pies firmes en el soporte y espalda recta.", "Jala el agarre directo al abdomen apretando escápulas 2s.", "No te inclines demasiado hacia atrás."] },
+  l_g2_v1: { type: "lat_pulldown", musculo: "Dorsal Ancho (Espalda)", secundarios: "Bíceps · Redondo mayor", tips: ["Jala la barra hacia la clavícula sacando el pecho.", "Controla la subida estirando la espalda arriba.", "Evita columpiarte con la zona lumbar."] },
+  l_g3_v0: { type: "pec_deck", musculo: "Pectoral Mayor", secundarios: "Deltoides anterior", tips: ["Cierra los brazos al frente sosteniendo 2 segundos.", "Espalda pegada al respaldo en todo momento.", "Regresa lento sin soltar las placas."] },
+  l_g3_v1: { type: "face_pull", musculo: "Hombro Posterior", secundarios: "Trapecio medio · Postura", tips: ["Polea alta con cuerda a la altura de tu frente.", "Jala abriendo los codos hacia las orejas.", "Excelente para corregir postura sin fatigar brazos."] },
+  l_g4_v0: { type: "pallof", musculo: "Core Antirrotación", secundarios: "Oblicuos · Transverso", tips: ["De lado a la polea media, extiende brazos al frente.", "Evita que el cable rote tu torso.", "Activa abdomen y glúteos todo el tiempo."] },
+  l_g4_v1: { type: "cable_crunch", musculo: "Abdomen Superior", secundarios: "Core completo", tips: ["Contrae el abdomen sin jalar con los brazos.", "Mantén la zona lumbar protegida y controlada.", "Haz pausa de 1 segundo en la contracción."] },
+  l_g5_v0: { type: "spin_bike", musculo: "Cardio Ligero", secundarios: "Oxidación de grasas", tips: ["12 min a cadencia suave/moderada.", "Sirve para oxidar grasas sin fatigar piernas antes del martes.", "Manubrio alto y espalda recta."] },
+  l_g5_v1: { type: "stepper", musculo: "Cardio Ligero", secundarios: "Glúteo · Resistencia", tips: ["8 min a ritmo cómodo sin forzar las piernas.", "Mantén el torso erguido sin recargarte.", "Ideal para cerrar la sesión dejando piernas frescas para el martes."] },
   j_g3_v0: { type: "pec_deck", musculo: "Pectoral (Aislado)", secundarios: "Deltoides anterior", tips: ["Codos ligeramente flexionados a la altura del pecho.", "Cierra los brazos al frente y sostén 2 segundos.", "Abre lento sintiendo el estiramiento controlado."] },
   j_g3_v1: { type: "cable_crossover_1arm", musculo: "Pectoral Unilateral", secundarios: "Core antirrotación · Hombro", tips: ["Ajusta la polea a la altura del pecho y toma el maneral con 1 sola mano.", "Apoya la otra mano en tu cadera para estabilizar el tronco.", "Cruza el brazo frente al pecho apretando el pectoral y regresa lento."] },
   j_g4_v0: { type: "face_pull", musculo: "Deltoides Posterior", secundarios: "Trapecio medio · Manguito rotador", tips: ["Polea alta con cuerda, toma con pulgares hacia atrás.", "Jala hacia la frente abriendo los codos hacia los lados.", "Aprieta la parte alta de la espalda 1 segundo."] },
