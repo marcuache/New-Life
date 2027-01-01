@@ -4069,15 +4069,40 @@ function renderPurpleGauge(pctTotal) {
   const numSegs = 8;
   const activeSegs = Math.round((pctTotal / 100) * numSegs);
   const cx = 130, cy = 128, rOut = 104, rIn = 64;
-  const gapDeg = 4;
+  const gapDeg = 5;
   const segSpan = (180 - gapDeg * (numSegs - 1)) / numSegs;
 
   const defs =
     '<defs>' +
-      '<filter id="paperGaugeShadow" x="-20%" y="-20%" width="140%" height="140%">' +
-        '<feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#262A22" flood-opacity="0.20"/>' +
+      '<filter id="paperGaugeShadow" x="-25%" y="-25%" width="150%" height="150%">' +
+        '<feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#262A22" flood-opacity="0.22"/>' +
       '</filter>' +
+      '<filter id="paperMedallionShadow" x="-25%" y="-25%" width="150%" height="150%">' +
+        '<feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#262A22" flood-opacity="0.16"/>' +
+      '</filter>' +
+      '<linearGradient id="paperLimeGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#C5F75A"/>' +
+        '<stop offset="100%" stop-color="#AEE83A"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="paperPurpleGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#8775F5"/>' +
+        '<stop offset="100%" stop-color="#6853E3"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="paperIdleGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#F2F1EA"/>' +
+        '<stop offset="100%" stop-color="#E4E3DA"/>' +
+      '</linearGradient>' +
     '</defs>';
+
+  // Recessed paper slot behind the gauge
+  const slotPath = [
+    "M", (cx - rOut - 6).toFixed(1), cy,
+    "A", rOut + 6, rOut + 6, 0, 0, 1, (cx + rOut + 6).toFixed(1), cy,
+    "L", (cx + rIn - 4).toFixed(1), cy,
+    "A", rIn - 4, rIn - 4, 0, 0, 0, (cx - rIn + 4).toFixed(1), cy,
+    "Z"
+  ].join(" ");
+  const slotHtml = '<path d="' + slotPath + '" fill="#E3E4DA" stroke="#D5D6CC" stroke-width="1"/>';
 
   let segsHtml = "";
   for (let i = 0; i < numSegs; i++) {
@@ -4090,9 +4115,13 @@ function renderPurpleGauge(pctTotal) {
     const x3 = cx + rIn * Math.cos(a2), y3 = cy + rIn * Math.sin(a2);
     const x4 = cx + rIn * Math.cos(a1), y4 = cy + rIn * Math.sin(a1);
     const isActive = i < activeSegs;
-    const activeColor = i % 2 === 0 ? "#B7F046" : "#7E6BF2";
-    const idleColor = i % 2 === 0 ? "#E7ECD8" : "#E5E2F5";
-    const fill = isActive ? activeColor : idleColor;
+    const isLime = i % 2 === 0;
+    const fill = isActive
+      ? (isLime ? "url(#paperLimeGrad)" : "url(#paperPurpleGrad)")
+      : "url(#paperIdleGrad)";
+    const lipColor = isActive
+      ? (isLime ? "#87BA26" : "#4B38BD")
+      : "#CCCBC0";
     const d = [
       "M", x1.toFixed(1), y1.toFixed(1),
       "A", rOut, rOut, 0, 0, 1, x2.toFixed(1), y2.toFixed(1),
@@ -4100,14 +4129,26 @@ function renderPurpleGauge(pctTotal) {
       "A", rIn, rIn, 0, 0, 0, x4.toFixed(1), y4.toFixed(1),
       "Z"
     ].join(" ");
-    segsHtml += '<path d="' + d + '" fill="' + fill + '" filter="url(#paperGaugeShadow)"/>';
+    // 3D cardstock bottom thickness lip + top cut-paper layer
+    segsHtml +=
+      '<g filter="url(#paperGaugeShadow)">' +
+        '<path d="' + d + '" transform="translate(0, 3)" fill="' + lipColor + '"/>' +
+        '<path d="' + d + '" fill="' + fill + '" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>' +
+      '</g>';
   }
 
-  const textHtml =
-    '<text x="' + cx + '" y="' + (cy - 18) + '" text-anchor="middle" font-size="28" font-weight="800" fill="#171B17">' + pctTotal + '%</text>' +
-    '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#6E766E">Del plan de 90 días</text>';
+  // Raised white cardstock center medallion
+  const medallionHtml =
+    '<g filter="url(#paperMedallionShadow)">' +
+      '<path d="M ' + (cx - 52) + ' ' + (cy + 3) + ' A 52 52 0 0 1 ' + (cx + 52) + ' ' + (cy + 3) + ' Z" fill="#D5D6CC"/>' +
+      '<path d="M ' + (cx - 52) + ' ' + cy + ' A 52 52 0 0 1 ' + (cx + 52) + ' ' + cy + ' Z" fill="#FAF9F5" stroke="rgba(255,255,255,0.95)" stroke-width="1.5"/>' +
+    '</g>';
 
-  svg.innerHTML = defs + segsHtml + textHtml;
+  const textHtml =
+    '<text x="' + cx + '" y="' + (cy - 18) + '" text-anchor="middle" font-size="26" font-weight="800" fill="#171B17">' + pctTotal + '%</text>' +
+    '<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6E766E">Del plan de 90 días</text>';
+
+  svg.innerHTML = defs + slotHtml + segsHtml + medallionHtml + textHtml;
 }
 
 function pintarCalendario28Dias() {
